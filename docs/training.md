@@ -1,6 +1,11 @@
 # Training and inference
 
-ToolShift has two separate learners:
+This page describes the original linear and full-JSON baselines. The independent
+[compact slot experiment](../experiments/compact/README.md) uses a different
+training loop, model adapter and input contract. Its export is inference-only.
+Do not load that adapter into the full-JSON policy below.
+
+The original baselines are:
 
 * `LinearPolicy` is a CPU feature-hashed linear candidate ranker. It uses only
   Python's standard library. It is **not an LLM**.

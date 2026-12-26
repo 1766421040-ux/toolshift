@@ -1,0 +1,8 @@
+ToolShift compact single-token action selector, LoRA adapter
+
+This adapter was trained for ToolShift using HuggingFaceTB/SmolLM2-135M-Instruct,
+revision 12fd25f77366fa6b3b4b768ec3050bf629380bac, licensed Apache-2.0.
+The adapter and its configuration are distributed under Apache-2.0.
+The configuration replaces the training machine's path with the upstream
+model ID and revision. Neither base weights nor tokenizer files are included.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md

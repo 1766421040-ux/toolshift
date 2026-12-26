@@ -16,11 +16,37 @@ a local replay application.
 > 当前强静态策略能够达到有限规划器的表现；学习策略的增量必须由实测决定。
 > 具体结果、失败和运行条件见 [实验报告](docs/results.md)。
 
-**已运行：** 1,258 个留出任务的 CPU 对照、67 组耦合诊断配置的 1,870 次 SQL 回合、
-SmolLM2-135M 的 200 步真实 MPS LoRA。固定诊断在首版达到有限 oracle，
-平均查询成本比完整契约刷新低 60.78%；学习结果单独报告，不把规则收益写成模型收益。
-LoRA 在 51 个锁定任务上实际成功 23 个、稳健成功 8 个，并未学会主动查询。
-最终适配器和失败轨迹均公开，方便复现这个结论。
+## 模型以前从不查询，改完后能否在写入前查证？
+
+[首版 200 步 LoRA](experiments/lora_main/)在 51 个合成回合中从未查询，只有 **8/51** 次稳健成功。
+改用紧凑公开状态和单词元动作选择，在原来的 81 个训练来源组上改变契约、预算和写入顺序，
+用 SmolLM2-135M 训练 800 步。三个种子在原 51 个回合上均达到 **45/51**，
+查询 60 次，保护约束违例从 15 次降到 0 次。其余 6 个回合无法取得充分证据，暂停不计成功。
+
+换成单位与更新方式同时未知、预算和默认范围变化的 108 个回合，三个种子分别只完成
+**24、36、60** 个，静态规则完成全部 60 个可行回合。主种子对一个可以显式覆盖的默认值非常敏感。
+冻结模型后只放宽输入中的默认范围，主种子从 24 提至 60，但比静态规则多查 24 次。
+在另外 1,344 个配对回合中放宽输入也有帮助。只看两组都从头到尾未遇到已见输入的回合，
+两组都完成了剩余 408 个回合中的 144 个可行任务。这项事后分析的筛选条件依赖实际决策。
+
+**评测为什么要看数据库？** 主模型和静态规则都通过了相同的 45 个历史回合，
+却没有一条成功轨迹与静态规则逐字相同。它们仅交换了两次独立写入的顺序，最终状态完全一致。
+
+[实验、失败案例与复现](experiments/compact/README.md) · [事后对照和路径重合](experiments/compact/scope/README.md) · [主适配器](experiments/compact/crossed800/adapter/) · [查看训练协议](configs/compact.json)
+
+从仓库根目录执行，无需模型、联网或安装依赖。第三个命令在本地生成可直接打开的对比页。
+
+```sh
+python3 scripts/verify_compact.py --case 151375bb41561b378d43dbc5
+python3 scripts/verify_compact.py
+python3 scripts/export_compact.py --output runs/compact.html
+```
+
+![同一任务的两版模型、遮蔽回执和静态规则对照](docs/figures/compact-replay.png)
+
+首版另含 1,258 个留出任务的 CPU 对照和 67 组耦合诊断的 1,870 次 SQL 回合。
+静态策略在首版与有限规划器持平，平均查询成本比完整契约刷新低 60.78%。
+成本按基准单位计算，这项收益来自规则策略。
 
 ## 一个具体例子
 
@@ -103,7 +129,7 @@ toolshift diagnostic-benchmark --random-cases 64 --seed 20261020 \
 全部方法在所有世界成功；精确树本身很小，未据此声称学习必要。
 见[诊断图协议和结果](docs/diagnostic_graph.md)。
 
-### 可选真实模型训练
+### 首版完整 JSON 训练（可选）
 
 ```bash
 pip install -e '.[train]'
@@ -118,14 +144,14 @@ toolshift evaluate --episodes data/generated/main/episodes.jsonl \
 
 `configs/` 同时提供单卡 CUDA QLoRA 配置。**Apple 24GB 统一内存的 MPS LoRA
 不等于 NVIDIA 24GB 显存上的 NF4 QLoRA**；CUDA 路径的实测状态在结果文档单列。
-模型推理采用公开候选菜单的序列概率评分，不声称自由生成任意工具参数。
+首版模型比较候选 JSON 的联合概率。紧凑版本比较单个动作词元的分数；两版都只从公开菜单中选择。
 
-训练只监督 assistant 答案，保留多个合法答案；超长样本明确报错；
+首版训练只监督 assistant 答案，保留多个合法答案。超长样本明确报错。
 checkpoint 绑定数据、底模、tokenizer、模板、配置与优化器状态。
 详细说明见 [training.md](docs/training.md)。
-已训练的 [最终适配器与模型卡](artifacts/smollm2-135m-lora/) 可以直接下载，
-实际 [MPS 训练与同任务对照](experiments/lora_main/README.md) 保留全部失败结果。
-本机 Python 3.12 含可选训练依赖的完整测试：**84 项全部通过**。
+已训练的 [首版适配器与模型卡](artifacts/smollm2-135m-lora/) 可以直接下载，
+实际 [首版 MPS 训练与同任务对照](experiments/lora_main/README.md) 保留全部失败结果。
+本机 Python 3.12 含可选训练依赖的完整测试已通过 **106 项**。
 
 ## 如何读指标
 

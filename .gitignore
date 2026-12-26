@@ -21,3 +21,4 @@ runs/
 .coverage
 htmlcov/
 
+!experiments/compact/crossed800/adapter/adapter_model.safetensors

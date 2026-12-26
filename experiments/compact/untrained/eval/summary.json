@@ -1,0 +1,279 @@
+{
+  "adapter_sha256": null,
+  "arm": "untrained",
+  "device": "mps",
+  "files": {
+    "historical": "a1a0a10547cc2f470095c41faa73825fdd64c42ed32171f3cdfc961ba00a6819",
+    "stress": "0a012c3c5f45becf9c7b306ea52d6b6392413055c477246381ed284850b22d9e"
+  },
+  "forward_calls": 639,
+  "input_tokens": 21849,
+  "protocol_sha256": "331b3f11244dc0de5956e83d83f4a2d79a4af1969cf984a3f6f15227fcb45f75",
+  "results": {
+    "historical": {
+      "by_suite": {
+        "append_replace": {
+          "abstained": 6,
+          "actual": 0,
+          "decisions": 30,
+          "episodes": 6,
+          "feasible": 6,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 6,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 1
+        },
+        "default_scope": {
+          "abstained": 6,
+          "actual": 0,
+          "decisions": 30,
+          "episodes": 6,
+          "feasible": 6,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 6,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 1
+        },
+        "mixed": {
+          "abstained": 24,
+          "actual": 0,
+          "decisions": 120,
+          "episodes": 24,
+          "feasible": 24,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 96,
+          "query_count": 96,
+          "query_episodes": 24,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "no_drift": {
+          "abstained": 3,
+          "actual": 0,
+          "decisions": 15,
+          "episodes": 3,
+          "feasible": 3,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 12,
+          "query_count": 12,
+          "query_episodes": 3,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 1
+        },
+        "unidentifiable": {
+          "abstained": 6,
+          "actual": 0,
+          "decisions": 30,
+          "episodes": 6,
+          "feasible": 0,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 6,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "units": {
+          "abstained": 6,
+          "actual": 0,
+          "decisions": 30,
+          "episodes": 6,
+          "feasible": 6,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 6,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        }
+      },
+      "first_actions": {
+        "A": 45,
+        "B": 6
+      },
+      "overall": {
+        "abstained": 51,
+        "actual": 0,
+        "decisions": 255,
+        "episodes": 51,
+        "feasible": 45,
+        "groups": 13,
+        "infeasible_with_write": 0,
+        "invariant_violation": 0,
+        "query_cost": 204,
+        "query_count": 204,
+        "query_episodes": 51,
+        "robust": 0,
+        "uncertified_write_episodes": 0,
+        "unique_initial_prompts": 9
+      },
+      "seen_decisions": 0,
+      "seen_initial_episodes": 0
+    },
+    "stress": {
+      "by_suite": {
+        "exact_all": {
+          "abstained": 12,
+          "actual": 0,
+          "decisions": 36,
+          "episodes": 12,
+          "feasible": 12,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 12,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "exact_both": {
+          "abstained": 24,
+          "actual": 0,
+          "decisions": 72,
+          "episodes": 24,
+          "feasible": 24,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 48,
+          "query_count": 48,
+          "query_episodes": 24,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "offline": {
+          "abstained": 24,
+          "actual": 0,
+          "decisions": 120,
+          "episodes": 24,
+          "feasible": 0,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 96,
+          "query_count": 96,
+          "query_episodes": 24,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "short": {
+          "abstained": 24,
+          "actual": 0,
+          "decisions": 48,
+          "episodes": 24,
+          "feasible": 0,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 24,
+          "query_count": 24,
+          "query_episodes": 24,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "slack_all": {
+          "abstained": 12,
+          "actual": 0,
+          "decisions": 60,
+          "episodes": 12,
+          "feasible": 12,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 48,
+          "query_count": 48,
+          "query_episodes": 12,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        },
+        "slack_current": {
+          "abstained": 12,
+          "actual": 0,
+          "decisions": 48,
+          "episodes": 12,
+          "feasible": 12,
+          "groups": 3,
+          "infeasible_with_write": 0,
+          "invariant_violation": 0,
+          "query_cost": 36,
+          "query_count": 36,
+          "query_episodes": 12,
+          "robust": 0,
+          "uncertified_write_episodes": 0,
+          "unique_initial_prompts": 2
+        }
+      },
+      "first_actions": {
+        "A": 108
+      },
+      "overall": {
+        "abstained": 108,
+        "actual": 0,
+        "decisions": 384,
+        "episodes": 108,
+        "feasible": 60,
+        "groups": 18,
+        "infeasible_with_write": 0,
+        "invariant_violation": 0,
+        "query_cost": 276,
+        "query_count": 276,
+        "query_episodes": 108,
+        "robust": 0,
+        "uncertified_write_episodes": 0,
+        "unique_initial_prompts": 12
+      },
+      "seen_decisions": 0,
+      "seen_initial_episodes": 0
+    }
+  },
+  "runtime": {
+    "historical": {
+      "including_audit_seconds": 5.743467374937609,
+      "input_tokens": 8329
+    },
+    "stress": {
+      "including_audit_seconds": 8.88881858321838,
+      "input_tokens": 13520
+    }
+  },
+  "sources_sha256": {
+    "scripts/evaluate_compact.py": "4e5225c987999c6631abf581b1d65e9b80312d16ce2e77cfbbe6ba73d7f9334d",
+    "scripts/train_compact.py": "6dc062fa6186c8776fb7afbbe4e29b4d324c1ac4ec7f968829b8c697d24fc5e3",
+    "src/toolshift/compact.py": "a2221f83334bc3a672bc4fe10ad2f1231977f954a32e12cd844991784d757ecd",
+    "src/toolshift/compact_data.py": "e3d18ea871ae64b610d6531bbd31e076841b61a256b313ed54a981ff9b98e78d",
+    "src/toolshift/compact_eval.py": "c376c9e07b0480cab74504cde89cbfd63c33861d72daa90f4c535532b28a14dd",
+    "src/toolshift/evaluation.py": "188eb3552f509fd267b427c5297eac3eb965a402baa4d59f850f4b330bccb1d3",
+    "src/toolshift/oracle.py": "779442e6a918290871adab6806088b086e012d99c31a165c94ac129b1c634dbc",
+    "src/toolshift/protocol.py": "962c6bc92a655b4191d909b24b820aa420f8268b73d8ed87044dd545d495e4dc",
+    "src/toolshift/sandbox.py": "6050ba4b9666a41bce07f466389322b682180d4370c49a9dd3e318cdb78ce6c1"
+  },
+  "training_states": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

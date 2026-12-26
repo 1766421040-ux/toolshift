@@ -1,0 +1,83 @@
+{
+  "adapter_sha256": {
+    "adapter_config.json": "60f3d0bb441fd4a217f0476886d35d238ffc4d0c67d1379a0e736678a5f5f21e",
+    "adapter_model.safetensors": "304f7fcfea1b46fd29f786f1a28e774cb65e984de67d6e3c4cf8d1974a957346"
+  },
+  "arm": "original200",
+  "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "config": {
+    "batch": 2,
+    "data": "original",
+    "seed": 17,
+    "steps": 200
+  },
+  "data_sha256": "f43f99ef5d6f42962bdb00a88c89263087eda571590032450f0d7a2729924f2e",
+  "device": "mps",
+  "distinct_exposed_prompts": 17,
+  "dtype": "float32",
+  "exposures": 400,
+  "groups": 81,
+  "log": [
+    {
+      "lr": 5e-05,
+      "mean_since_previous": 3.154693603515625,
+      "step": 1
+    },
+    {
+      "lr": 0.0004497969992237312,
+      "mean_since_previous": 1.8868090960444237,
+      "step": 50
+    },
+    {
+      "lr": 0.0002747613825626157,
+      "mean_since_previous": 1.0186581993103028,
+      "step": 100
+    },
+    {
+      "lr": 8.374385697153796e-05,
+      "mean_since_previous": 0.8513749504089355,
+      "step": 150
+    },
+    {
+      "lr": 3.417375188274896e-08,
+      "mean_since_previous": 0.47452306747436523,
+      "step": 200
+    }
+  ],
+  "order_sha256": "a0106c989b0ebd105c8305c473e2222fa2c428e6a55ce297a4a5a17b8d5978aa",
+  "packages": {
+    "accelerate": "1.15.0",
+    "peft": "0.21.2",
+    "torch": "2.14.1",
+    "transformers": "4.57.6"
+  },
+  "padded_length": 33,
+  "python": "3.12.16",
+  "rows": 1053,
+  "sampled_max_driver_bytes_after_steps": 1208713216,
+  "sources_sha256": {
+    "configs/compact.json": "331b3f11244dc0de5956e83d83f4a2d79a4af1969cf984a3f6f15227fcb45f75",
+    "scripts/train_compact.py": "6dc062fa6186c8776fb7afbbe4e29b4d324c1ac4ec7f968829b8c697d24fc5e3",
+    "src/toolshift/compact.py": "a2221f83334bc3a672bc4fe10ad2f1231977f954a32e12cd844991784d757ecd",
+    "src/toolshift/compact_data.py": "e3d18ea871ae64b610d6531bbd31e076841b61a256b313ed54a981ff9b98e78d"
+  },
+  "token_ids": [
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "trainable_parameters": 230400,
+  "training_and_export_seconds": 18.22817891696468,
+  "unique_prompts": 17
+}

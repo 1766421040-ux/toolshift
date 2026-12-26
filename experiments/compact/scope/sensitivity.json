@@ -1,0 +1,229 @@
+{
+  "adapters": {
+    "crossed800": "3104fcf21eadcd93d558a46afcb558c8576cd25ccafcef4884d446c20634dd0a",
+    "crossed800_s29": "b03b9a43edef781c7ef2b31201b68536ac5da340def1839879829d16d86890df",
+    "crossed800_s43": "2e5011325698a04439f124634379c3c7e0dbbe3c2d53f16bfdbef3170ed9d96c"
+  },
+  "decisions": {
+    "17": "c7f2431055b539036bb7f1d1861042b1d3d9eb63670ca16c1ecd8705371a0146",
+    "29": "7cb14c232d258fd51527fa6e086a484809822e3a11c53ffa673dae79b91c805a",
+    "43": "84617622592c4bfc98caea776432a9947e7a41d15ba0b6a5815bc3cc1787c820"
+  },
+  "grid": {
+    "17": {
+      "gains": 108,
+      "losses": 0,
+      "native": {
+        "actual": 636,
+        "cost": 312,
+        "queries": 312,
+        "robust": 636,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 744,
+        "cost": 552,
+        "queries": 552,
+        "robust": 744,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "29": {
+      "gains": 108,
+      "losses": 0,
+      "native": {
+        "actual": 636,
+        "cost": 312,
+        "queries": 312,
+        "robust": 636,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 744,
+        "cost": 552,
+        "queries": 552,
+        "robust": 744,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "43": {
+      "gains": 0,
+      "losses": 0,
+      "native": {
+        "actual": 744,
+        "cost": 552,
+        "queries": 552,
+        "robust": 744,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 744,
+        "cost": 552,
+        "queries": 552,
+        "robust": 744,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "episodes": 1344,
+    "wide_commuting": 1344,
+    "wide_exact": 698,
+    "wide_same_scores": 1344
+  },
+  "historical": {
+    "17": {
+      "both_success": 45,
+      "commuting_static": 45,
+      "exact_static": 0,
+      "gains": 0,
+      "losses": 0,
+      "native": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "29": {
+      "both_success": 45,
+      "commuting_static": 45,
+      "exact_static": 12,
+      "gains": 0,
+      "losses": 0,
+      "native": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "43": {
+      "both_success": 45,
+      "commuting_static": 45,
+      "exact_static": 42,
+      "gains": 0,
+      "losses": 0,
+      "native": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 45,
+        "cost": 60,
+        "queries": 60,
+        "robust": 45,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "episodes": 51,
+    "wide_commuting": 51,
+    "wide_exact": 8,
+    "wide_same_scores": 51
+  },
+  "script_sha256": "41d8fa010e441e698db7ee1a21fd8a569643923d456462fe0c4c2edc584be4c2",
+  "stress": {
+    "17": {
+      "both_success": 24,
+      "commuting_static": 24,
+      "exact_static": 0,
+      "gains": 36,
+      "losses": 0,
+      "native": {
+        "actual": 24,
+        "cost": 72,
+        "queries": 72,
+        "robust": 24,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 60,
+        "cost": 144,
+        "queries": 144,
+        "robust": 60,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "29": {
+      "both_success": 36,
+      "commuting_static": 36,
+      "exact_static": 12,
+      "gains": 24,
+      "losses": 0,
+      "native": {
+        "actual": 36,
+        "cost": 96,
+        "queries": 96,
+        "robust": 36,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 60,
+        "cost": 144,
+        "queries": 144,
+        "robust": 60,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "43": {
+      "both_success": 60,
+      "commuting_static": 60,
+      "exact_static": 38,
+      "gains": 0,
+      "losses": 0,
+      "native": {
+        "actual": 60,
+        "cost": 144,
+        "queries": 144,
+        "robust": 60,
+        "uncertified": 0,
+        "violation": 0
+      },
+      "wide": {
+        "actual": 60,
+        "cost": 144,
+        "queries": 144,
+        "robust": 60,
+        "uncertified": 0,
+        "violation": 0
+      }
+    },
+    "episodes": 108,
+    "wide_commuting": 108,
+    "wide_exact": 54,
+    "wide_same_scores": 108
+  }
+}

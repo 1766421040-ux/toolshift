@@ -22,6 +22,13 @@ no immediate side effect alone does not establish future completion.
 H3 is not established. A small actual LoRA run is evidence that the training
 and evaluation machinery works, not evidence that learning is necessary.
 
+In the [compact action experiment](experiments/compact/README.md), three LoRA
+seeds each completed 45 of the same 51 historical episodes robustly, up from
+8 with the original policy. On a separate 108-episode combination test, they
+completed 24, 36 and 60 episodes. A [frozen-weight intervention](experiments/compact/scope/README.md)
+recovered the missed completions while still spending 24 more queries than the
+static rule. The observed gains involved reuse of familiar decision states.
+
 ## Strong competing explanation
 
 This competing explanation holds in v1. It remains strong in the coupled

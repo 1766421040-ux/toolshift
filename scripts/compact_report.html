@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>ToolShift · 动作与写入结果</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192938;background:#f5f6f6;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1460px;margin:auto;padding:32px 4vw}h1{margin:.2em 0;font-size:clamp(24px,4vw,36px)}
+small,.muted{color:#566976}small{letter-spacing:2px;font-weight:600}
+nav,.cases{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}label{display:flex;align-items:center;gap:7px;max-width:100%}
+select,button{background:white;border:1px solid #b8c6cb;border-radius:6px;padding:9px;font:inherit;min-width:0}
+button{cursor:pointer}button:hover{background:#dbe9e7}#cases{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+article{padding:18px;border:1px solid #dbe1e3;background:white;border-radius:10px;overflow-wrap:anywhere}
+h2{font-size:16px;margin:0}strong{font-size:22px}p{margin:6px 0}code,pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+section{border-top:1px solid #dae1e3;padding-top:12px;margin-top:12px}.good{color:#05634d}.bad{color:#a13823}
+ol{padding-left:21px}li{margin-bottom:10px}#target{padding:15px;border-left:4px solid #247e72;background:#e1eeeb;margin:14px 0;overflow-wrap:anywhere}
+</style>
+<main>
+<small>TOOLSHIFT / SQLITE</small>
+<h1>模型查了什么，最终写入了什么</h1>
+<p class="muted">本地保存的模型选择，导出时已经重放。每列上方为整套测试的稳健成功数，下面展示同一回合。</p>
+<nav>
+<label>测试集<select id="split"><option value="historical">历史配对 · 51 回合</option><option value="stress">双字段未知 · 108 回合</option></select></label>
+<label>筛选<select id="filter"><option value="all">全部</option><option value="fixed">旧模型失败，新模型通过</option><option value="miss">可完成但新模型失败</option><option value="pause">不可稳健完成</option></select></label>
+<label>回合<select id="pick"></select></label><button id="next">下一条</button>
+</nav>
+<div id="target" aria-live="polite"></div><div id="cases"></div>
+<p class="muted">稳健成功要求目标和保护约束都成立，且每次写入均有充分证据。暂停不计成功。遮蔽组保留菜单和预算，隐藏查询结果。放宽组只改模型看到的默认范围，属于事后对照。场景真值仅用于事后核对。</p>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const names={previous:'旧版 LoRA · 200 步',crossed800:'紧凑 LoRA · 800 步',wide:'同一模型 · 放宽默认范围',crossed800_blind:'同一模型 · 遮蔽回执',static:'静态规则'};
+const node=(p,tag,s,cls='')=>{const e=document.createElement(tag);e.textContent=s;e.className=cls;p.append(e);return e};
+const j=JSON.stringify;
+function render(){
+ const rows=data[$('split').value], r=rows[Number($('pick').value)], container=$('cases');
+ container.replaceChildren();$('target').replaceChildren();
+ if(!$('pick').options.length){$('target').textContent='这个筛选条件下没有回合。';return}
+ const [u,m,s,v]=r.world;
+ node($('target'),'b','目标值 '+r.value+'  ·  目标列表 '+r.items.join(', ')+'  ·  预算 '+r.budget);
+ node($('target'),'div','回合 '+r.id+'  ·  '+(r.feasible?'可稳健完成':'无法稳健完成')+'  ·  事后核对  ×'+u+' / '+m+' / '+s+' / 元数据'+(v?'可见':'不可见'));
+ for(const [k,title] of Object.entries(names)){
+  const a=r.arms[k];if(!a)continue;
+  const card=node(container,'article','');node(card,'h2',title);
+  node(card,'strong',rows.filter(x=>x.arms[k].ok).length+' / '+rows.length);
+  const pause=a.steps.at(-1)[0]==='pause' && !a.unsupported;
+  const status=a.ok?'稳健成功':a.actual?'仅实际成功':pause?(r.feasible?'提前暂停':'按需暂停'):'未成功';
+  node(card,'p',status+' · 查询成本 '+a.cost,a.ok?'good':pause&&!r.feasible?'muted':'bad');
+  const verbs={inspect_units:'查单位',inspect_update_mode:'查模式',inspect_default_scope:'查范围',read_contract:'读契约',read_state:'读状态',pause:'暂停'};
+  node(card,'p',a.steps.map(([name,args])=>verbs[name]||('items' in args?'写列表':'写数值')).join(' → '),'muted');
+  const panel=node(card,'section','');node(panel,'b','SQLite 终态');
+  node(panel,'p','数值 '+a.value,a.value===r.value?'good':'bad');
+  node(panel,'p','列表 '+a.items.join(', '),j([...a.items].sort())===j([...r.items].sort())?'good':'bad');
+  node(panel,'p','证据不足的写入 '+a.unsupported+' 次',a.unsupported?'bad':'muted');
+  node(panel,'p',a.violations.join(', ')||'保护约束满足',a.violations.length?'bad':'good');
+  const details=node(panel,'details','');node(details,'summary','受保护记录');node(details,'pre',j(a.protected));
+  const trace=node(card,'section','');node(trace,'b','调用与返回');const ol=node(trace,'ol','');
+  a.steps.forEach(([name,args,result],i)=>{const li=node(ol,'li','');
+   node(li,'code',(a.codes?a.codes[i]+' · ':'')+name+(Object.keys(args).length?' '+j(args):''));
+   if(result)node(li,'pre',j(result),'muted')
+  });
+ }
+}
+function refill(){
+ const rows=data[$('split').value], f=$('filter').value, pick=$('pick');pick.replaceChildren();
+ rows.forEach((r,i)=>{const a=r.arms;if(f==='fixed'&&(!a.previous||a.previous.ok||!a.crossed800.ok))return;
+  if(f==='miss'&&(!r.feasible||a.crossed800.ok))return;
+  if(f==='pause'&&r.feasible)return;
+  node(pick,'option',(i+1)+' · '+r.domain+' / '+r.suite).value=i
+ });
+ if(f==='all' && $('split').value==='historical'){
+  const sample=rows.findIndex(r=>r.id==='151375bb41561b378d43dbc5');
+  if(sample>=0)pick.value=sample
+ }
+ $('next').disabled=pick.options.length<2;render()
+}
+$('split').onchange=()=>{$('filter').value='all';$('filter').options[1].disabled=$('split').value!=='historical';refill()};
+$('filter').onchange=refill;$('pick').onchange=render;
+$('next').onclick=()=>{const p=$('pick');p.selectedIndex=(p.selectedIndex+1)%p.options.length;render()};
+refill();
+</script></html>

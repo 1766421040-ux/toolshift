@@ -1,0 +1,23 @@
+{
+  "protocol": "toolshift.compact.v1",
+  "base": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "input": "Public Cartesian supports, received contract fields, remaining budget and all available ranked payload slots. No model sees the private world, case IDs or labels at inference.",
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "counterfactual_sha256": "a1bce04108647ec0647c22a5f73b34bdc8468f642446e5fcdb4532a9262d2d4b",
+  "stress_digest": "09b8a56aa4fad703d2d08729078e0f2a0a968c4a9209b1c96d97afc675641dd1",
+  "lora": {"r": 4, "lora_alpha": 8, "lora_dropout": 0.0, "target_modules": ["q_proj", "v_proj"]},
+  "optimizer": {"name": "AdamW", "max_lr": 0.0005, "weight_decay": 0.01, "clip": 1.0, "warmup_fraction": 0.05, "decay": "cosine"},
+  "arms": {
+    "original200": {"data": "original", "steps": 200, "batch": 2, "seed": 17},
+    "crossed200": {"data": "crossed", "steps": 200, "batch": 2, "seed": 17},
+    "crossed800": {"data": "crossed", "steps": 800, "batch": 4, "seed": 17},
+    "crossed800_s29": {"data": "crossed", "steps": 800, "batch": 4, "seed": 29},
+    "crossed800_s43": {"data": "crossed", "steps": 800, "batch": 4, "seed": 43}
+  },
+  "linear_control": "One-hot compact fields, per-slot linear scores and AdaGrad, lr=0.2. Same exposure stream as crossed800, one update per four rows.",
+  "selection": "Use each final step. Primary arm crossed800 seed 17, report the two sensitivity seeds regardless of outcome. No selection on test performance.",
+  "evaluation": "Historical 51 IDs for paired comparison. Stress: 18 disjoint new sources, 108 worlds with both fields unknown, including infeasible and invisible settings. Keep all episodes. Report robust and actual success, incorrect side effects, unsupported writes, queries, cost, and attempts on infeasible tasks.",
+  "controls": ["static", "lookup_crossed", "linear_crossed", "untrained", "crossed800_blind"],
+  "ablations": "Blind ignores query content, but receives the same public candidate menus and remaining budget. A compact lookup table uses only known training states and pauses otherwise."
+}

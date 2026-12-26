@@ -1,0 +1,143 @@
+{
+  "adapter_sha256": {
+    "adapter_config.json": "60f3d0bb441fd4a217f0476886d35d238ffc4d0c67d1379a0e736678a5f5f21e",
+    "adapter_model.safetensors": "3104fcf21eadcd93d558a46afcb558c8576cd25ccafcef4884d446c20634dd0a"
+  },
+  "arm": "crossed800",
+  "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "config": {
+    "batch": 4,
+    "data": "crossed",
+    "seed": 17,
+    "steps": 800
+  },
+  "data_sha256": "a1bce04108647ec0647c22a5f73b34bdc8468f642446e5fcdb4532a9262d2d4b",
+  "device": "mps",
+  "distinct_exposed_prompts": 750,
+  "dtype": "float32",
+  "exposures": 3200,
+  "groups": 81,
+  "log": [
+    {
+      "lr": 1.25e-05,
+      "mean_since_previous": 2.8815412521362305,
+      "step": 1
+    },
+    {
+      "lr": 0.0004998270113931926,
+      "mean_since_previous": 2.173969502351722,
+      "step": 50
+    },
+    {
+      "lr": 0.0004926016844926634,
+      "mean_since_previous": 1.006679573059082,
+      "step": 100
+    },
+    {
+      "lr": 0.00047504969924233066,
+      "mean_since_previous": 0.45152764558792113,
+      "step": 150
+    },
+    {
+      "lr": 0.0004479181788759842,
+      "mean_since_previous": 0.34823004484176634,
+      "step": 200
+    },
+    {
+      "lr": 0.0004123620120825459,
+      "mean_since_previous": 0.14864288568496703,
+      "step": 250
+    },
+    {
+      "lr": 0.00036989469365687815,
+      "mean_since_previous": 0.23135742664337158,
+      "step": 300
+    },
+    {
+      "lr": 0.0003223239006121528,
+      "mean_since_previous": 0.11315321922302246,
+      "step": 350
+    },
+    {
+      "lr": 0.0002716745460409125,
+      "mean_since_previous": 0.16176156044006348,
+      "step": 400
+    },
+    {
+      "lr": 0.00022010258603797587,
+      "mean_since_previous": 0.027230801582336425,
+      "step": 450
+    },
+    {
+      "lr": 0.00016980324860637106,
+      "mean_since_previous": 0.02430816650390625,
+      "step": 500
+    },
+    {
+      "lr": 0.00012291759090307487,
+      "mean_since_previous": 0.026346631050109863,
+      "step": 550
+    },
+    {
+      "lr": 8.144136233774315e-05,
+      "mean_since_previous": 0.0023828935623168945,
+      "step": 600
+    },
+    {
+      "lr": 4.7140052885963986e-05,
+      "mean_since_previous": 0.0013585186004638672,
+      "step": 650
+    },
+    {
+      "lr": 2.1473742696810155e-05,
+      "mean_since_previous": 0.0006755542755126953,
+      "step": 700
+    },
+    {
+      "lr": 5.534951869545501e-06,
+      "mean_since_previous": 0.00043103218078613284,
+      "step": 750
+    },
+    {
+      "lr": 2.135905113276326e-09,
+      "mean_since_previous": 0.0008194303512573242,
+      "step": 800
+    }
+  ],
+  "order_sha256": "4098dd38c7746daebf00d0c272288a617ef12c20566103ef58d3819da5122644",
+  "packages": {
+    "accelerate": "1.15.0",
+    "peft": "0.21.2",
+    "torch": "2.14.1",
+    "transformers": "4.57.6"
+  },
+  "padded_length": 36,
+  "python": "3.12.16",
+  "rows": 1536,
+  "sampled_max_driver_bytes_after_steps": 1317781504,
+  "sources_sha256": {
+    "configs/compact.json": "331b3f11244dc0de5956e83d83f4a2d79a4af1969cf984a3f6f15227fcb45f75",
+    "scripts/train_compact.py": "6dc062fa6186c8776fb7afbbe4e29b4d324c1ac4ec7f968829b8c697d24fc5e3",
+    "src/toolshift/compact.py": "a2221f83334bc3a672bc4fe10ad2f1231977f954a32e12cd844991784d757ecd",
+    "src/toolshift/compact_data.py": "e3d18ea871ae64b610d6531bbd31e076841b61a256b313ed54a981ff9b98e78d"
+  },
+  "token_ids": [
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "trainable_parameters": 230400,
+  "training_and_export_seconds": 77.14217770798132,
+  "unique_prompts": 750
+}

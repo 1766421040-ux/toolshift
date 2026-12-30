@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English**
 
+**[Compare writes (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 ToolShift is a local SQLite testbed for agents that use tools whose behavior can change without a schema change. Can an agent find out whether a price is in cents or dollars before it runs out of budget? If someone edits the record after the agent reads it, can the service tell whether the proposed write is still valid? Each accepted write locks its field. The evaluator checks the final database and the evidence available at each write.
 
 ![An external edit adds blue. The unguarded write loses that tag. The guarded write refreshes the list and commits on the second attempt.](docs/preview.png)

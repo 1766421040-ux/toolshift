@@ -1,0 +1,519 @@
+{
+  "weighting": "equal count per enumerated state pair",
+  "schedules": 1024,
+  "trials": 46080,
+  "limits": {
+    "3/1": {
+      "blind": {
+        "done": 128,
+        "wrong": 896,
+        "partial": 0,
+        "paused": 0,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 0,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "split": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 384,
+        "paused": 512,
+        "reads": 3072,
+        "attempts": 1536,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_all": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 96,
+        "effect_losses": 0
+      },
+      "epoch_delta": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 96,
+        "effect_losses": 0
+      },
+      "epoch_effect": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 96,
+        "effect_losses": 0
+      },
+      "fields": {
+        "done": 64,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 960,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 960,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "effect": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 896,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "old_mode": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 896,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "skip_tags": {
+        "done": 128,
+        "wrong": 128,
+        "partial": 0,
+        "paused": 768,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 768,
+        "effect_gains": 0,
+        "effect_losses": 0
+      }
+    },
+    "3/2": {
+      "blind": {
+        "done": 128,
+        "wrong": 896,
+        "partial": 0,
+        "paused": 0,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 0,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "split": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 384,
+        "paused": 512,
+        "reads": 3072,
+        "attempts": 1536,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_all": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 96,
+        "effect_losses": 0
+      },
+      "epoch_delta": {
+        "done": 64,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 960,
+        "reads": 3072,
+        "attempts": 1056,
+        "rejected": 992,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "epoch_effect": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 896,
+        "reads": 3072,
+        "attempts": 1120,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "fields": {
+        "done": 64,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 960,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 960,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "effect": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 896,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "old_mode": {
+        "done": 128,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 896,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "skip_tags": {
+        "done": 128,
+        "wrong": 128,
+        "partial": 0,
+        "paused": 768,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 768,
+        "effect_gains": 0,
+        "effect_losses": 0
+      }
+    },
+    "4/2": {
+      "blind": {
+        "done": 128,
+        "wrong": 896,
+        "partial": 0,
+        "paused": 0,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 0,
+        "effect_gains": 384,
+        "effect_losses": 0
+      },
+      "split": {
+        "done": 512,
+        "wrong": 0,
+        "partial": 128,
+        "paused": 384,
+        "reads": 3456,
+        "attempts": 2048,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_all": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 480,
+        "effect_losses": 0
+      },
+      "epoch_delta": {
+        "done": 384,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 640,
+        "reads": 3392,
+        "attempts": 1376,
+        "rejected": 992,
+        "effect_gains": 128,
+        "effect_losses": 0
+      },
+      "epoch_effect": {
+        "done": 512,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 512,
+        "reads": 3456,
+        "attempts": 1504,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "fields": {
+        "done": 384,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 640,
+        "reads": 3392,
+        "attempts": 1344,
+        "rejected": 960,
+        "effect_gains": 128,
+        "effect_losses": 0
+      },
+      "effect": {
+        "done": 512,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 512,
+        "reads": 3456,
+        "attempts": 1408,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "old_mode": {
+        "done": 448,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 576,
+        "reads": 3456,
+        "attempts": 1408,
+        "rejected": 960,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "skip_tags": {
+        "done": 256,
+        "wrong": 128,
+        "partial": 0,
+        "paused": 640,
+        "reads": 3200,
+        "attempts": 1152,
+        "rejected": 768,
+        "effect_gains": 256,
+        "effect_losses": 0
+      }
+    },
+    "5/2": {
+      "blind": {
+        "done": 128,
+        "wrong": 896,
+        "partial": 0,
+        "paused": 0,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 0,
+        "effect_gains": 768,
+        "effect_losses": 0
+      },
+      "split": {
+        "done": 896,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 128,
+        "reads": 4224,
+        "attempts": 2688,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_all": {
+        "done": 32,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 992,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 992,
+        "effect_gains": 864,
+        "effect_losses": 0
+      },
+      "epoch_delta": {
+        "done": 832,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 192,
+        "reads": 4288,
+        "attempts": 1824,
+        "rejected": 992,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "epoch_effect": {
+        "done": 896,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 128,
+        "reads": 4224,
+        "attempts": 1888,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "fields": {
+        "done": 832,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 192,
+        "reads": 4288,
+        "attempts": 1792,
+        "rejected": 960,
+        "effect_gains": 64,
+        "effect_losses": 0
+      },
+      "effect": {
+        "done": 896,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 128,
+        "reads": 4224,
+        "attempts": 1792,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "old_mode": {
+        "done": 768,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 256,
+        "reads": 4224,
+        "attempts": 1792,
+        "rejected": 1024,
+        "effect_gains": 128,
+        "effect_losses": 0
+      },
+      "skip_tags": {
+        "done": 704,
+        "wrong": 128,
+        "partial": 0,
+        "paused": 192,
+        "reads": 4096,
+        "attempts": 1600,
+        "rejected": 768,
+        "effect_gains": 192,
+        "effect_losses": 0
+      }
+    },
+    "6/2": {
+      "blind": {
+        "done": 128,
+        "wrong": 896,
+        "partial": 0,
+        "paused": 0,
+        "reads": 3072,
+        "attempts": 1024,
+        "rejected": 0,
+        "effect_gains": 896,
+        "effect_losses": 0
+      },
+      "split": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4608,
+        "attempts": 2944,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_all": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 6048,
+        "attempts": 2016,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_delta": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4864,
+        "attempts": 2016,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "epoch_effect": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4608,
+        "attempts": 2016,
+        "rejected": 992,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "fields": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4864,
+        "attempts": 1984,
+        "rejected": 960,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "effect": {
+        "done": 1024,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4608,
+        "attempts": 1920,
+        "rejected": 896,
+        "effect_gains": 0,
+        "effect_losses": 0
+      },
+      "old_mode": {
+        "done": 896,
+        "wrong": 0,
+        "partial": 0,
+        "paused": 128,
+        "reads": 4608,
+        "attempts": 1920,
+        "rejected": 1024,
+        "effect_gains": 128,
+        "effect_losses": 0
+      },
+      "skip_tags": {
+        "done": 896,
+        "wrong": 128,
+        "partial": 0,
+        "paused": 0,
+        "reads": 4672,
+        "attempts": 1792,
+        "rejected": 768,
+        "effect_gains": 128,
+        "effect_losses": 0
+      }
+    }
+  },
+  "audit": {
+    "total": 8192,
+    "accepted": 512,
+    "refused": 7680
+  },
+  "cases_sha256": "07ef668cbf687b8a9788dc21ff4cc75fa39b2abec5fbdd18ed72fce73a1db448",
+  "protocol_sha256": "e98da134d12b4253637f8b5f676d757d003c7af0d20e78ccb088080c6e9340d7"
+}

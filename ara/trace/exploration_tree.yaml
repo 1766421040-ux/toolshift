@@ -1,15 +1,14 @@
 tree:
   - id: N01
     type: decision
-    title: Implement and publish P2
+    title: Determine how much evidence a safe write requires
     provenance: user
     timestamp: "2026-10-20"
     route_refs: [P2_action_sufficient_evidence_acquisition]
-    choice: Complete the second proposal and publish a public portfolio repository.
-    alternatives: [The two other previously proposed projects]
-    evidence: User selected P2 and confirmed owner 1766421040-ux and public visibility.
+    choice: Measure when a task can be completed before the agent identifies the exact tool version.
+    evidence: [docs/research_protocol.md]
     selection:
-      status: user_confirmed
+      status: selected
     children:
       - id: N02
         type: experiment
@@ -37,7 +36,7 @@ tree:
                 evidence: [C01, experiments/diagnostic_graph/]
       - id: N05
         type: experiment
-        title: Real MPS LoRA pilot
+        title: SmolLM2-135M LoRA on MPS
         provenance: ai-executed
         timestamp: "2026-10-20"
         result: Completed 200 steps after a recorded OOM repair; 23 actual and 8 robust successes among 51 locked tasks, zero queries.
@@ -48,6 +47,6 @@ tree:
           evidence_refs: [experiments/lora_main/comparison.json]
         selection:
           status: provisional
-          reason: Do not claim learned acquisition improves strong static policies.
+          reason: The trained model made no queries and robustly completed only 8 of 51 tasks.
           alternatives_considered: [Larger models, teacher ablations, structure-held-out training]
           reopen_if: New prelocked multi-seed results beat cheap compiled trees at matched audited safe completion.

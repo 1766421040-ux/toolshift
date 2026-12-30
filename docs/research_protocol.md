@@ -121,7 +121,7 @@ candidate scorer 的权重、特征词表/哈希、训练配置和 seed 要存�
 
 H1 首先由 oracle 与手写 static 对照检验“行动所需信息少于完整版本识别”，这是任务结构的机制结果。只有训练策略在匹配条件下超过强 static，才有 H3 的学习增量证据。若 static 达到 oracle，记录这一负结果；即使训练 loss 下降、演示成功，也不能宣称学得策略更好。
 
-首版复杂度审查与下一版的可证伪门槛另见 [scope_and_next_gate.md](scope_and_next_gate.md)。耦合诊断 CPU 扩展现已按独立 [diagnostic_graph.md](diagnostic_graph.md) 协议实现：67 个配置、374 个世界、1,870 次真实 SQLite 执行，比较精确行动充分性树、精确版本树、两种贪心与完整刷新。它未修改 v1 数据，没有训练模型，也没有完成按查询结构族留出的学习评估；其规划收益不能混入 LoRA 成绩。
+[四个版本的例子](scope_and_next_gate.md)说明查询费用和候选版本之间的关系怎样影响第一步决策。[独立诊断实验](diagnostic_graph.md)用 67 个配置、374 个世界、1,870 次 SQLite 执行比较五种规划方法。后续[查询排序实验](../experiments/routing/)另行划分训练与测试结构。两项实验都沿用了首版写入语义，单独报告结果。
 
 SmolLM2-135M 在本机 MPS 上的 200 步 LoRA 正式训练已完成，见 [training_summary.json](../experiments/lora_main/training_summary.json)。
 51-episode 独立评估也已完成：底模全部暂停，LoRA 实际成功 23 个、稳健成功 8 个、

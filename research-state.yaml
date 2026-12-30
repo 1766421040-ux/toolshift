@@ -1,13 +1,7 @@
 project: ToolShift
 route: P2_action_sufficient_evidence_acquisition
-mode: execution
-user_authorized:
-  implementation: true
-  local_experiments: true
-  github_publication: true
-  github_owner: 1766421040-ux
-  github_visibility: public
-  paid_compute: false
+as_of: "2026-10-20"
+provenance: The project owner selected the question. AI tools designed the benchmark and ran the experiments.
 stage: published_v0_1
 resource:
   design_target: single_24GB_GPU
@@ -76,4 +70,3 @@ publication:
 next_research_not_executed:
   - Independently held-out evidence structures with strong compiled-tree controls.
   - Multi-seed teacher ablations and larger models if adequate compute is available.
-

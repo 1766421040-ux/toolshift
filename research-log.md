@@ -1,21 +1,17 @@
 # Research log
 
-## 2026-10-20 — user-selected execution route
+## 2026-10-20 — evidence before a write
 
-The user selected proposal P2 and authorized implementation, local experiments,
-and eventual public publication under `1766421040-ux`. P1 and P3 are not active.
-The design target is one 24 GB GPU. The available host is an Apple M4 Pro with
-24 GB unified memory; this is not a CUDA GPU.
+The first experiments asked when a task can be completed before the
+agent knows its exact API version, whether a locally valid write can
+block completion, and whether a learned policy can beat a strong
+static rule. The owner selected this question. AI tools implemented the
+testbed and ran the comparisons on an Apple M4 Pro with 24 GB of unified
+memory.
 
-Before experiments: H1 concerns action sufficiency versus full version
-identification; H2 concerns set-valued supervision; H3 concerns improvement
-over deployable static policies. A successful synthetic oracle is evidence
-for the finite task construction, not evidence for learned LLM generalization.
-
-Reference audit identified that AppWorld bundles have redistribution conditions
-distinct from its public infrastructure. ToolShift will use independently
-generated synthetic tasks and SQLite fixtures. No third-party task database
-or private evaluation labels are being redistributed.
+The [reference audit](docs/reference_audit.md) distinguished AppWorld's
+infrastructure license from its task redistribution terms. ToolShift uses
+independently generated tasks and SQLite fixtures throughout.
 
 ## Information and data audit
 
@@ -75,8 +71,7 @@ training artifact by hash.
 84 standard-library tests ran: 83 passed, one optional HF test skipped in the
 default environment. Independent tiny policy-tree enumeration and 270
 world/parameter rollouts match finite-oracle calculations. Browser testing
-verified both successful adapted writes and failed legacy writes. The public
-repository includes actual metrics and limitations, not only success demos.
+verified both successful adapted writes and failed legacy writes. The comparison used the same task and version for both policies.
 
 The Python 3.12 environment with training dependencies passed all 84 tests,
 including the real tiny-model training/resume check. The public repository
@@ -88,8 +83,4 @@ episodes with 60 robust successes, eight pauses and no invariant violations.
 GitHub CI passed on Python 3.9 and 3.12. The verification record is
 [publication_validation.json](provenance/publication_validation.json).
 
-The v0.1 engineering delivery is complete within the finite-world scope.
-This does not establish H3, broad external benchmark parity or CUDA results.
-The post-task [research archive](ara/PAPER.md) preserves the unsupported
-learning hypothesis, implementation repair and conditions for reopening it.
-
+The [v0.1 archive](ara/PAPER.md) records why these results left the learning hypothesis open. Later work changed [action encoding](experiments/compact/) and examined [query order and budget checks](experiments/routing/) in separate experiments.

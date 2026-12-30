@@ -1,0 +1,496 @@
+{
+  "cases_sha256": "2d601d9a79b32386218b650d0dadec9a2ec1929f1757220ae4da9c7b0c141f0c",
+  "fit": {
+    "17": {
+      "graphs": 384,
+      "nonzero_gap": 203,
+      "train_sha256": "cf9e23127c47419cd4cbe110990f8d893a1396f5975b94b574940d2881a65d46",
+      "weight": "659/784"
+    },
+    "29": {
+      "graphs": 384,
+      "nonzero_gap": 192,
+      "train_sha256": "fca766746adeecae1cba7a5ca5aed6f658c5cf8342a0e31681866905cdccdca9",
+      "weight": "52/63"
+    },
+    "43": {
+      "graphs": 384,
+      "nonzero_gap": 189,
+      "train_sha256": "fb10a943c3dade3485e24299dd15b49ac90448f56101f55ccc876a1cb2574faf",
+      "weight": "598/699"
+    }
+  },
+  "refresh_plus_0": {
+    "graphs": 144,
+    "methods": {
+      "exact_action": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10568,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3722,
+        "states": 19533,
+        "sum_worst": 610
+      },
+      "fields": {
+        "admissible_at_3_4_5_6": [
+          12,
+          28,
+          44,
+          62
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          51,
+          93
+        ],
+        "cost_all_worlds": 17191,
+        "max_regret": 10,
+        "optimal": 51,
+        "queries_all_worlds": 4976,
+        "states": 2424,
+        "sum_worst": 997
+      },
+      "fit17": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 2677,
+        "sum_worst": 610
+      },
+      "fit29": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 2677,
+        "sum_worst": 610
+      },
+      "fit43": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 2677,
+        "sum_worst": 610
+      },
+      "full_refresh": {
+        "admissible_at_3_4_5_6": [
+          47,
+          65,
+          82,
+          95
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          101,
+          43
+        ],
+        "cost_all_worlds": 13384,
+        "max_regret": 8,
+        "optimal": 101,
+        "queries_all_worlds": 2592,
+        "states": 144,
+        "sum_worst": 741
+      },
+      "greedy_action": {
+        "admissible_at_3_4_5_6": [
+          49,
+          68,
+          79,
+          97
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          77,
+          67
+        ],
+        "cost_all_worlds": 11442,
+        "max_regret": 6,
+        "optimal": 77,
+        "queries_all_worlds": 5034,
+        "states": 2964,
+        "sum_worst": 742
+      },
+      "half": {
+        "admissible_at_3_4_5_6": [
+          56,
+          78,
+          97,
+          113
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          121,
+          23
+        ],
+        "cost_all_worlds": 10645,
+        "max_regret": 3,
+        "optimal": 121,
+        "queries_all_worlds": 4155,
+        "states": 2833,
+        "sum_worst": 637
+      },
+      "lower": {
+        "admissible_at_3_4_5_6": [
+          56,
+          77,
+          90,
+          107
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          105,
+          39
+        ],
+        "cost_all_worlds": 10985,
+        "max_regret": 5,
+        "optimal": 105,
+        "queries_all_worlds": 4622,
+        "states": 2984,
+        "sum_worst": 685
+      },
+      "proved": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 3397,
+        "sum_worst": 610
+      },
+      "proved_upper": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 3397,
+        "sum_worst": 610
+      },
+      "upper": {
+        "admissible_at_3_4_5_6": [
+          56,
+          83,
+          101,
+          115
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 10575,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 3832,
+        "states": 2677,
+        "sum_worst": 610
+      }
+    },
+    "proof_bounds": 8262,
+    "proof_pruned": 4315,
+    "worlds": 2592
+  },
+  "refresh_plus_10": {
+    "graphs": 144,
+    "methods": {
+      "exact_action": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          2,
+          142,
+          0
+        ],
+        "cost_all_worlds": 14824,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 5313,
+        "states": 19533,
+        "sum_worst": 943
+      },
+      "fields": {
+        "admissible_at_3_4_5_6": [
+          12,
+          28,
+          44,
+          62
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          117,
+          27
+        ],
+        "cost_all_worlds": 17191,
+        "max_regret": 4,
+        "optimal": 115,
+        "queries_all_worlds": 4976,
+        "states": 2424,
+        "sum_worst": 997
+      },
+      "fit17": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 14920,
+        "max_regret": 1,
+        "optimal": 142,
+        "queries_all_worlds": 5579,
+        "states": 2773,
+        "sum_worst": 945
+      },
+      "fit29": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          143,
+          1
+        ],
+        "cost_all_worlds": 14928,
+        "max_regret": 1,
+        "optimal": 141,
+        "queries_all_worlds": 5593,
+        "states": 2777,
+        "sum_worst": 946
+      },
+      "fit43": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 14920,
+        "max_regret": 1,
+        "optimal": 142,
+        "queries_all_worlds": 5579,
+        "states": 2773,
+        "sum_worst": 945
+      },
+      "full_refresh": {
+        "admissible_at_3_4_5_6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          1,
+          143
+        ],
+        "cost_all_worlds": 39304,
+        "max_regret": 18,
+        "optimal": 1,
+        "queries_all_worlds": 2592,
+        "states": 144,
+        "sum_worst": 2181
+      },
+      "greedy_action": {
+        "admissible_at_3_4_5_6": [
+          11,
+          31,
+          42,
+          60
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          91,
+          53
+        ],
+        "cost_all_worlds": 14984,
+        "max_regret": 5,
+        "optimal": 90,
+        "queries_all_worlds": 5960,
+        "states": 3018,
+        "sum_worst": 1040
+      },
+      "half": {
+        "admissible_at_3_4_5_6": [
+          14,
+          26,
+          44,
+          65
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          1,
+          98,
+          45
+        ],
+        "cost_all_worlds": 15157,
+        "max_regret": 5,
+        "optimal": 98,
+        "queries_all_worlds": 6269,
+        "states": 3133,
+        "sum_worst": 1017
+      },
+      "lower": {
+        "admissible_at_3_4_5_6": [
+          14,
+          25,
+          39,
+          57
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          1,
+          67,
+          76
+        ],
+        "cost_all_worlds": 15856,
+        "max_regret": 8,
+        "optimal": 67,
+        "queries_all_worlds": 6742,
+        "states": 3368,
+        "sum_worst": 1115
+      },
+      "proved": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          2,
+          142,
+          0
+        ],
+        "cost_all_worlds": 14847,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 5597,
+        "states": 5159,
+        "sum_worst": 943
+      },
+      "proved_upper": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          2,
+          142,
+          0
+        ],
+        "cost_all_worlds": 14847,
+        "max_regret": 0,
+        "optimal": 144,
+        "queries_all_worlds": 5597,
+        "states": 5159,
+        "sum_worst": 943
+      },
+      "upper": {
+        "admissible_at_3_4_5_6": [
+          14,
+          31,
+          49,
+          68
+        ],
+        "cheaper_equal_dearer_than_fit17": [
+          0,
+          144,
+          0
+        ],
+        "cost_all_worlds": 14920,
+        "max_regret": 1,
+        "optimal": 142,
+        "queries_all_worlds": 5579,
+        "states": 2773,
+        "sum_worst": 945
+      }
+    },
+    "proof_bounds": 12611,
+    "proof_pruned": 11792,
+    "worlds": 2592
+  },
+  "seed": 20261229
+}

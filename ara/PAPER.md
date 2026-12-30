@@ -1,19 +1,19 @@
-# ToolShift research archive
+# ToolShift v0.1 research archive
 
-Post-task archive of the completed v0.1 engineering delivery, recorded
-2026-10-20. This is a project archive, not a submitted paper or a novelty
-certificate. No venue or research authorship is inferred.
+On 20 October 2026 a fixed policy matched the exact planner on the first
+SQLite benchmark. A second experiment changed which versions a query
+could distinguish and how much the query cost. In a separate LoRA pilot,
+the model made 102 writes across 51 episodes without asking a single
+question.
 
-- User decision: implement the second proposal and publish it under
-  `1766421040-ux` as a public portfolio project.
-- AI execution: source, synthetic environments, experiments and documentation.
-- Research route: `P2_action_sufficient_evidence_acquisition`.
-- [Problem and scope](logic/problem.md)
-- [Claims and falsification](logic/claims.md)
-- [Implementation heuristic](logic/solution/heuristics.md)
-- [Exploration tree](trace/exploration_tree.yaml)
-- [Evidence index](evidence/README.md)
-- [Session record](trace/sessions/2026-10-20_001.yaml)
+- [Task, observations and assumptions](logic/problem.md)
+- [Which claims survived the comparisons](logic/claims.md)
+- [Why the training loop projects only supervised positions](logic/solution/heuristics.md)
+- [Experiment sequence](trace/exploration_tree.yaml) and [run record](trace/sessions/2026-10-20_001.yaml)
+- [Files behind each result](evidence/README.md)
 
-The archive links existing evidence rather than duplicating experiment data.
-Suggestions for future work are not user-confirmed projects.
+The project owner selected the research question. AI tools proposed
+the finite benchmark design, implemented the code and synthetic environments,
+ran the experiments and prepared documentation. This archive covers the
+first release. [Compact action selection](../experiments/compact/) and
+[query routing](../experiments/routing/) have separate records.

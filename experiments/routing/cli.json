@@ -1,0 +1,10 @@
+{
+  "episodes": 1258,
+  "feasible": 1110,
+  "groups": 74,
+  "queries": 1480,
+  "robust": 1110,
+  "trajectory_sha256": "05bf177c295c3059fb8fe4193b4245708e440bd385927bc60fcd7fb0e6a35a9d",
+  "unverified_writes": 0,
+  "violations": 0
+}

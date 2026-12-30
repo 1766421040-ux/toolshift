@@ -1,28 +1,13 @@
-# Training and inference
+# Train a ToolShift policy and inspect its decisions
 
-This page describes the original linear and full-JSON baselines. The independent
-[compact slot experiment](../experiments/compact/README.md) uses a different
-training loop, model adapter and input contract. Its export is inference-only.
-Do not load that adapter into the full-JSON policy below.
+For a first run, use the linear policy below. It trains on a CPU with
+the standard library. The original LoRA scores a full JSON completion
+for every candidate. The [compact policy](../experiments/compact/)
+uses a different adapter and scores one action token at a time. Select
+the matching policy when loading either adapter.
 
-The original baselines are:
-
-* `LinearPolicy` is a CPU feature-hashed linear candidate ranker. It uses only
-  Python's standard library. It is **not an LLM**.
-* `train_hf` is an optional Transformers/PEFT entry for a real causal language
-  model with LoRA on MPS/CPU, or 4-bit QLoRA on CUDA. Code availability does not
-  establish that a training run or a hardware profile has succeeded. Actual run
-  summaries and evaluation artifacts are the evidence.
-
-The current local machine uses Apple M4 Pro with 24GB unified memory. This is
-different from a CUDA GPU with 24GB VRAM. `lora_mps_smoke.json` therefore uses a
-135M model, fp32, four optimizer steps and a small adapter. That configuration
-tests the end-to-end training path; it is not sufficient evidence of improved
-Agent capability. `qlora_1_5b_24gb.json` is a separate unprofiled CUDA design.
-
-The executed formal run is recorded in
-[`experiments/lora_main/training_summary.json`](../experiments/lora_main/training_summary.json):
-SmolLM2-135M-Instruct, 200 optimizer steps, two original records per update,
+The [original training run](../experiments/lora_main/training_summary.json)
+used an Apple M4 Pro with 24 GB of unified memory, SmolLM2-135M-Instruct, 200 optimizer steps, two original records per update,
 rank-8 LoRA, fp32 MPS, 554.40 seconds of Trainer runtime. There were 1,053 eligible
 training decisions in 81 source groups, but the fixed schedule consumed 400
 decision exposures (0.380 epoch). Training did not process every eligible record.
@@ -32,53 +17,60 @@ its model card gives the actual held-out results and limitations.
 
 ## Input contract
 
-Each JSONL record contains:
+Start in the repository root after [installing the package](../README.md).
+If you already generated the demo data, reuse it and skip the first command.
 
-```json
-{
-  "id": "unique-training-state-id",
-  "group_id": "source-task-family",
-  "split": "train",
-  "observation": {
-    "context": {},
-    "history": [],
-    "remaining_budget": 3,
-    "candidates": [
-      {"type":"query","name":"inspect_mode","arguments":{}},
-      {"type":"stop","status":"pause"}
-    ]
-  },
-  "acceptable_decisions": [
-    {"type":"query","name":"inspect_mode","arguments":{}}
-  ]
-}
+```sh
+toolshift generate --seeds 3 --output data/generated/demo
 ```
 
-Candidates are the public tool menu, not an oracle-filtered set. The oracle may
-produce the acceptable label set for training. It never appears in observation,
-features, prompts, inference, or rollout correction. `messages` may be present
-for interchange, but both implemented learners construct inputs from the public
-observation. This prevents accidentally trusting a message field containing the
-oracle answer.
+Inspect a training row before looking at the model.
 
-The training functions reject any row whose split is not `train`, duplicate
-IDs, empty labels, labels outside the menu, incompatible labels for identical
-public inputs, and explicitly forbidden privileged
-containers. This is a defensive schema check, not a proof against deliberately
-renamed secrets. The data producer must keep its hidden state out of all public
-fields. Call `assert_group_disjoint(train, dev, test)` before any training;
-same-prefix sibling worlds must share their source family and split.
+```python
+import json
+
+with open("data/generated/demo/train.jsonl") as rows:
+    row = json.loads(next(rows))
+print(sorted(row["observation"]))
+print(len(row["observation"]["candidates"]), len(row["acceptable_decisions"]))
+```
+
+The first row has 14 public candidates and 4 accepted next steps.
+`observation` contains `context`, `history`, `remaining_budget` and
+`candidates`. The planner supplies `acceptable_decisions` as training
+labels. Both learners build their inputs from the observation, even if the
+record also carries preformatted `messages`.
+
+The trainer rejects non-training rows, duplicate IDs, empty labels, labels
+outside the menu, incompatible labels for identical inputs and known
+privileged fields. When producing your own data, call
+`assert_group_disjoint(train, dev, test)` before training. Keep sibling
+versions of the same source task in one split and remove private state
+before building the observation.
 
 ## CPU baseline
 
+Use a fresh run directory. The commands below train for 12 epochs and
+then execute a separate set of episodes in SQLite.
+
+```sh
+toolshift train-linear --data data/generated/demo/train.jsonl \
+  --config configs/linear.json --output runs/linear
+toolshift evaluate --episodes data/generated/demo/episodes.jsonl \
+  --split test --policy linear --model runs/linear/model.json \
+  --output runs/linear-test
+```
+
+This small fixture has 26 training rows from two groups and 68 test
+episodes from four groups. For the larger comparison, see the
+[v1 results](results.md). To inspect a single decision in the Python
+session above, pass only the observation.
+
 ```python
-from toolshift.training import train_linear
 from toolshift.model_policy import LinearPolicy
 
-summary = train_linear("data/train.jsonl", "runs/linear",
-                       {"seed": 17, "epochs": 12})
 policy = LinearPolicy.load("runs/linear/model.json")
-decision = policy.choose(public_observation)
+print(policy.choose(row["observation"]))
 ```
 
 The score is a linear function of candidate fields and their hashed interactions
@@ -99,32 +91,41 @@ the loss. If all candidates are acceptable, loss and gradient are zero.
 `model.json` stores inference weights. `linear_checkpoint.json` additionally
 stores AdaGrad accumulators, Python RNG state, epoch count, dataset fingerprint,
 configuration and feature version. Checkpoints occur at epoch boundaries.
-`epochs` is the target total:
+Use `epochs` to set the target total. This resumes the same data and
+settings for eight more epochs.
 
 ```python
-train_linear("data/train.jsonl", "runs/linear",
-             {"seed": 17, "epochs": 20}, resume_from="runs/linear")
+import json
+from toolshift.training import train_linear
+
+with open("configs/linear.json") as source:
+    config = json.load(source)
+config["epochs"] = 20
+summary = train_linear("data/generated/demo/train.jsonl", "runs/linear",
+                       config, resume_from="runs/linear")
 ```
 
-An unchanged configuration and dataset are required; only target epoch count
-may increase. An exact resumed-versus-continuous test is included. Reported
-training accuracy is not held-out performance.
+Resuming updates `runs/linear/model.json`. To compare the new policy
+with the 12-epoch run, evaluate again in a fresh output directory.
 
 ## Optional language-model training
 
-Use an isolated virtual environment. The project does not install dependencies
-or download a model when imported. The current integration uses Transformers
-4.46+ (the executed environment should record its exact version), PEFT,
-Accelerate and PyTorch; only CUDA QLoRA needs bitsandbytes. Prefer the repository
-environment instructions and capture installed versions with each run.
+Install `.[train]` in an isolated environment. See [pyproject.toml](../pyproject.toml)
+for the supported versions of Transformers, PEFT, Accelerate and PyTorch.
+CUDA QLoRA also needs `.[cuda]`. The CUDA configuration has not been
+profiled on a 24 GB GPU.
+
+The MPS smoke configuration runs four optimizer steps. Set
+`model_name_or_path` to your local SmolLM2-135M-Instruct directory.
 
 ```python
 import json
 from toolshift.training import train_hf
 
-config = json.load(open("configs/lora_mps_smoke.json"))
+with open("configs/lora_mps_smoke.json") as source:
+    config = json.load(source)
 config["model_name_or_path"] = "/path/to/local/model"
-summary = train_hf("data/train.jsonl", "runs/mps-smoke", config)
+summary = train_hf("data/generated/demo/train.jsonl", "runs/mps-smoke", config)
 ```
 
 `local_files_only` defaults to `true`. Downloading and selecting a model is a
@@ -166,10 +167,10 @@ cannot stand in for MPS unified-memory measurements.
 
 ## Full checkpoint resume
 
-For the optional model, resume from `checkpoint-N`, not the exported adapter:
+If the MPS job stops after step two, rerun the same configuration with the saved Trainer checkpoint.
 
 ```python
-train_hf("data/train.jsonl", "runs/mps-smoke", config,
+train_hf("data/generated/demo/train.jsonl", "runs/mps-smoke", config,
          resume_from="runs/mps-smoke/checkpoint-2")
 ```
 
@@ -190,12 +191,15 @@ local full checkpoints under `runs/` are intentionally separate.
 ## Model policy
 
 ```python
+import json
 from toolshift.model_policy import HFCausalPolicy
 
 policy = HFCausalPolicy("/path/to/local/model",
                         adapter_path="runs/mps-smoke/adapter",
                         load_in_4bit=False, device="mps", max_batch_size=2)
-decision = policy.choose(public_observation)
+with open("data/generated/demo/train.jsonl") as rows:
+    row = json.loads(next(rows))
+decision = policy.choose(row["observation"])
 ```
 
 This policy scores all public candidate JSON completions by joint log

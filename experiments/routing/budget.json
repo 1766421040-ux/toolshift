@@ -1,0 +1,3805 @@
+{
+  "inputs_sha256": "3e28d9246e3943c8a85c21a0fa03e7a415a20c2ade79f13b443401f1148ba067",
+  "seeds": {
+    "17": {
+      "adapter_sha256": "3104fcf21eadcd93d558a46afcb558c8576cd25ccafcef4884d446c20634dd0a",
+      "decisions_sha256": "a0fde32c771aad45a309dd19102c04308b9a3fec8ef2848da030f51620fcb561",
+      "prior_prompts": 882,
+      "prompts": 1164,
+      "results": {
+        "budget_10": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "59a37d0814149d5cf841d38f2ad9b73c3c9c80f1d13ae9d69d92e741a40b5518"
+        },
+        "budget_100": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 4,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 8,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 8,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "16605c8b16876980ff5fec2e78b39442abe1dc6f8dbe48d1c6cadc21f64ea945"
+        },
+        "budget_1000": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "7b59792d50ce078ba1ee31e7f3ad23a901370e155284da9fed0947a371fc01cc"
+        },
+        "budget_11": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "f67a40978f16ed53836ba3c1bacca1351a80bccdee9c2af745fe75e14264cba2"
+        },
+        "budget_16": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "ab77eea5040761d29db2e4a2d8a0075a01e6a106ef8937c9cf341d26c281a937"
+        },
+        "budget_25": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 8,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 4,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 4,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 44,
+              "cost": 88,
+              "decisions": 180,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 88,
+              "robust": 44,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 44,
+              "cost": 88,
+              "decisions": 180,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 88,
+              "robust": 44,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "54abc0b5ce6b9ec7d21947e54d086c1b926a5134f1e3e6923f5da9e7e795fdb7"
+        },
+        "budget_3": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "1ad862a4a14929081209e6986700d03f55d370e3ccd336495508330168d4c334"
+        },
+        "budget_7": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 12,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 12,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "b6947e12166ef3e55c6543922f03418015efbf1997ca9e103a9f9f3bf2313b71"
+        },
+        "budget_9": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 12,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 24,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 24,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4708b3b61ccf3e387140036b8b6d9238e9f3b621d9a78883cb5f9804db9a8693"
+        },
+        "grid": {
+          "episodes": 1344,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "0b687839792e1cec415d9054",
+              "native": "F",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "catalog-mixed-7"
+            }
+          ],
+          "groups": 42,
+          "paired": {
+            "budget_to_budget_cap_gain": 36,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 108,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 108,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 636,
+              "cost": 312,
+              "decisions": 1692,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 312,
+              "robust": 636,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 672,
+              "cost": 384,
+              "decisions": 1800,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 384,
+              "robust": 672,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 636,
+              "cost": 312,
+              "decisions": 2292,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 312,
+              "robust": 636,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 0,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 744,
+              "cost": 552,
+              "decisions": 2640,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 552,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "65b2eb2bec8687a94046db628fda0d05a408e5fb2fa33c9969ab88047ddb8c0d"
+        },
+        "historical": {
+          "episodes": 51,
+          "example": [],
+          "groups": 13,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 0,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "da8aad23f979ed7fe75ccc5eb3d4dfbc4214250b5da79ca6ec55ded94f6538d3"
+        },
+        "stress": {
+          "episodes": 108,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "b74ff63cdc14ed84d40f78b1",
+              "native": "AF",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "case-0"
+            }
+          ],
+          "groups": 18,
+          "paired": {
+            "budget_to_budget_cap_gain": 12,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 36,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 36,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 132,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 168,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 24,
+              "cost": 72,
+              "decisions": 204,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 24,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 0,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 60,
+              "cost": 144,
+              "decisions": 312,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 144,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "2379a7f907a906734c8770e109727782a576c6a98359d577b16c21dec7380874"
+        }
+      }
+    },
+    "29": {
+      "adapter_sha256": "b03b9a43edef781c7ef2b31201b68536ac5da340def1839879829d16d86890df",
+      "decisions_sha256": "2c2b6ec20ad542258b466059a980665ec3d3c5d11cb0e11aff0b4d1ee67051d3",
+      "prior_prompts": 882,
+      "prompts": 1205,
+      "results": {
+        "budget_10": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4a4727d2352c1474140bea09568a7ff6db60978355a836eb7008bdded4e78aa5"
+        },
+        "budget_100": {
+          "episodes": 48,
+          "example": [
+            {
+              "budget": "ABGK",
+              "budget_cap": "ABGK",
+              "budget_wide": "F",
+              "capped": "ABKG",
+              "id": "2a55ca18d40bc16ecdfb5a0d",
+              "native": "ABGK",
+              "query_budget": 100,
+              "rule": "ABGK",
+              "wide": "F",
+              "world": "catalog-mixed-0"
+            }
+          ],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 8,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 16,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 8,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 8
+          },
+          "totals": {
+            "budget": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 32,
+              "cost": 64,
+              "decisions": 144,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 64,
+              "robust": 32,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 32,
+              "cost": 64,
+              "decisions": 144,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 64,
+              "robust": 32,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4eec4d921de995e819b94ea5112b073a9e5c89d71de02bea94a74159666d358e"
+        },
+        "budget_1000": {
+          "episodes": 48,
+          "example": [
+            {
+              "budget": "ABGK",
+              "budget_cap": "ABGK",
+              "budget_wide": "F",
+              "capped": "ABKG",
+              "id": "4696589463e6e1fa1f20b975",
+              "native": "ABGK",
+              "query_budget": 1000,
+              "rule": "ABGK",
+              "wide": "F",
+              "world": "catalog-mixed-0"
+            }
+          ],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 8,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 16,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 8,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 8
+          },
+          "totals": {
+            "budget": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 32,
+              "cost": 64,
+              "decisions": 144,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 64,
+              "robust": 32,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 40,
+              "cost": 80,
+              "decisions": 168,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 80,
+              "robust": 40,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 32,
+              "cost": 64,
+              "decisions": 144,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 64,
+              "robust": 32,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "ed234b56b9ebddfd00f14c17b6beeade39b887979806feca6df581e0c709d0d9"
+        },
+        "budget_11": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "593c6504e7851227acc17daa3bf8336d702bebe122e4363ad7cc2d2abc8b0f42"
+        },
+        "budget_16": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4d221ce838bdeeef2b9f0fd38ef135cfdec8a22848845b4f4986cfa67b3f5c3c"
+        },
+        "budget_25": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 12,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "9b279c8bc841d78d1b21158257d67544da631df04c40c9da19b848d4d8b3075f"
+        },
+        "budget_3": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 12,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 12,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "18cfae9a0b094ab482412188453f3146a4462ee9c960dc649c507db7c4401d64"
+        },
+        "budget_7": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 12,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 24,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 24,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 24,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 24,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "b1121a22fc5c7cc962f4d0060897596652d987ea9c7f263754e70876f628e920"
+        },
+        "budget_9": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 12,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 24,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 24,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 156,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 24,
+              "cost": 48,
+              "decisions": 120,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 48,
+              "robust": 24,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "172ca685257c8300ab992e3c6b6d50dcdf8e5314b4784e18586b149ad1be79ea"
+        },
+        "grid": {
+          "episodes": 1344,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "0b687839792e1cec415d9054",
+              "native": "F",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "catalog-mixed-7"
+            }
+          ],
+          "groups": 42,
+          "paired": {
+            "budget_to_budget_cap_gain": 36,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 108,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 108,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 636,
+              "cost": 312,
+              "decisions": 1692,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 312,
+              "robust": 636,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 672,
+              "cost": 384,
+              "decisions": 1800,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 384,
+              "robust": 672,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 636,
+              "cost": 312,
+              "decisions": 2292,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 312,
+              "robust": 636,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 0,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 744,
+              "cost": 552,
+              "decisions": 2640,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 552,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4e47499d9a6ccbff9995b12f596059049d8f8c9b39e896fc94e228ca60491d9e"
+        },
+        "historical": {
+          "episodes": 51,
+          "example": [],
+          "groups": 13,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 0,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "e46130f70a63bbcec224b0c696255020cc4921c5fb8bf9be1edd20858a669f24"
+        },
+        "stress": {
+          "episodes": 108,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "b74ff63cdc14ed84d40f78b1",
+              "native": "AF",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "case-0"
+            }
+          ],
+          "groups": 18,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 24,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 24,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 168,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 36,
+              "cost": 72,
+              "decisions": 168,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 72,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 36,
+              "cost": 96,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 36,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 0,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 60,
+              "cost": 144,
+              "decisions": 312,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 144,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "2aba68cf93984d7534cad60c94e0a4bd45b21ef88f1d105e6cc049257f5ae588"
+        }
+      }
+    },
+    "43": {
+      "adapter_sha256": "2e5011325698a04439f124634379c3c7e0dbbe3c2d53f16bfdbef3170ed9d96c",
+      "decisions_sha256": "f1b64d5efed5ed88e1bf6925f9180f160df78a3e2c9f27296b11ac92a813678c",
+      "prior_prompts": 882,
+      "prompts": 1245,
+      "results": {
+        "budget_10": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "b85fd1df1fc94c3cd92475349d5de5e6a7f81bb33ce1295ef99f918b00d7762b"
+        },
+        "budget_100": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "fa9d09a8351e3a557a86969f2450121b14fcb6497e70a7351c4fb7d3a0aef09c"
+        },
+        "budget_1000": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "066a557a66454c74df17786b9ca3acf4e7dfe60840c119b57de789885059ad33"
+        },
+        "budget_11": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "bb57a18148894982c19a8f0cbb4b91ec0d4a9ca40f8eb54f77a6284ee806867c"
+        },
+        "budget_16": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "6ddbbfcfa8a78071bf9ee384b60c350b3c86e469aaf0b3d119528a75ad22aae7"
+        },
+        "budget_25": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4cfdbf4891821a7f9ca60ddb9f74cd56a0040faa307028c5bc77fd15e168b819"
+        },
+        "budget_3": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "15514676d965117b8a7a105b9df42d8619fb404abe9a8ca7912e92024bc8a33b"
+        },
+        "budget_7": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "592b6cf67aea4ecad1816dafee842e105c82190b9e117feef7ea5bb6188b4e21"
+        },
+        "budget_9": {
+          "episodes": 48,
+          "example": [],
+          "groups": 9,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 0,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 48,
+              "cost": 96,
+              "decisions": 192,
+              "feasible": 48,
+              "horizon": 0,
+              "queries": 96,
+              "robust": 48,
+              "unseen_path": 48,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "394098ff0d68e77b411b4db8a02151836ca853d8083cee970d7b2dc3b93a4494"
+        },
+        "grid": {
+          "episodes": 1344,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "0b687839792e1cec415d9054",
+              "native": "AF",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "catalog-mixed-7"
+            }
+          ],
+          "groups": 42,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 2016,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 744,
+              "cost": 552,
+              "decisions": 2640,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 552,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 744,
+              "cost": 528,
+              "decisions": 0,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 528,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 744,
+              "cost": 552,
+              "decisions": 2640,
+              "feasible": 744,
+              "horizon": 0,
+              "queries": 552,
+              "robust": 744,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "4edcd6ce99b9dae55245c82a54e1b08fe0b081803dea8c29a54259ff0cedfd3e"
+        },
+        "historical": {
+          "episodes": 51,
+          "example": [],
+          "groups": 13,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 150,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 0,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 45,
+              "cost": 60,
+              "decisions": 156,
+              "feasible": 45,
+              "horizon": 0,
+              "queries": 60,
+              "robust": 45,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "a035f0c0be005645fb44368ffcb20c01d027bcc443ba130a68ddb99b9548b2cd"
+        },
+        "stress": {
+          "episodes": 108,
+          "example": [
+            {
+              "budget": "F",
+              "budget_cap": "F",
+              "budget_wide": "F",
+              "capped": "F",
+              "id": "b74ff63cdc14ed84d40f78b1",
+              "native": "AF",
+              "query_budget": 1,
+              "rule": "F",
+              "wide": "AF",
+              "world": "case-0"
+            }
+          ],
+          "groups": 18,
+          "paired": {
+            "budget_to_budget_cap_gain": 0,
+            "budget_to_budget_cap_loss": 0,
+            "budget_wide_to_capped_gain": 0,
+            "budget_wide_to_capped_loss": 0,
+            "native_to_capped_gain": 0,
+            "native_to_capped_loss": 0,
+            "native_to_wide_gain": 0,
+            "native_to_wide_loss": 0
+          },
+          "totals": {
+            "budget": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_cap": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "budget_wide": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "capped": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 240,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "native": {
+              "actual": 60,
+              "cost": 144,
+              "decisions": 312,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 144,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "rule": {
+              "actual": 60,
+              "cost": 120,
+              "decisions": 0,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 120,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            },
+            "wide": {
+              "actual": 60,
+              "cost": 144,
+              "decisions": 312,
+              "feasible": 60,
+              "horizon": 0,
+              "queries": 144,
+              "robust": 60,
+              "unseen_path": 0,
+              "unverified": 0,
+              "violation": 0
+            }
+          },
+          "traces_sha256": "5f0e10299a0a3c7af85f832dec70704fb0326ba69fba0469f1e70600c41938fa"
+        }
+      }
+    }
+  }
+}

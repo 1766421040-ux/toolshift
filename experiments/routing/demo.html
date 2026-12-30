@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolShift · 日程工具查询实验</title>
+<style>
+:root{--ink:#162c3e;--muted:#526575;--green:#00695e;--pale:#e4f5ed;--line:#d4dfdf;--amber:#894400;--paper:#fff;--bg:#f5f7f7;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 28px 60px}
+header,summary,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;letter-spacing:.04em}
+.brand{font-size:17px;font-weight:750}
+.brand i{background:var(--green);display:inline-block;height:16px;width:12px;border-radius:3px;vertical-align:-2px;margin-right:8px;box-shadow:inset -4px 0 #63b6aa}
+small,.muted{color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.2vw,36px);line-height:1.28;letter-spacing:-.03em;margin:25px 0 10px}
+h2{font-size:19px}h3{font-size:15px}.intro{max-width:880px;margin-bottom:18px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}button,select{border:1px solid #aabbbb;background:white;border-radius:7px;padding:8px 12px;cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--green);color:var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #57aea2;outline-offset:2px}
+button:disabled{cursor:default;color:#667681;background:#f5f7f8;border-color:#e2e9ea}
+button.primary{background:var(--green);border:1px solid var(--green);color:white;font-weight:650}
+button.primary:hover:enabled{background:#00534b;color:white}
+.controls{display:grid;grid-template-columns:1.1fr 1fr .92fr;align-items:center;gap:28px;background:var(--ink);color:white;border-radius:12px;padding:16px 22px}
+.controls label{display:flex;align-items:center;justify-content:space-between;gap:9px;white-space:nowrap}
+.controls select{background:#223d51;color:white;border-color:#718a99;flex:1;min-width:0}
+.controls input{min-width:35px;flex:1;accent-color:#72d1c0}
+#amount{color:#9fefda;font-weight:700;font-size:22px;min-width:26px;text-align:center}
+.cards{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin:17px 0}
+.card{background:var(--paper);border-radius:12px;border:1px solid var(--line);padding:20px;min-width:0}
+.note{font-size:14px;color:var(--muted);margin:7px 0 12px}
+.reset{border:none;padding:5px 6px;color:var(--green);font-weight:600}
+#probes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#probes button{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+#probes b{font-size:14px;font-weight:620}
+#probes strong{color:var(--green);font-size:17px}
+#probes button:disabled strong{color:inherit}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0}
+.metrics div{padding:10px 12px;background:#edf3f3;border-radius:8px}
+.metrics b{display:block;font-size:24px;line-height:1.2}
+.narrative{border-left:3px solid var(--green);padding-left:11px;margin-top:12px;font-size:14px}
+ol{padding-left:20px;margin:11px 0;font-size:14px}li::marker{color:var(--green);font-weight:600}
+.callout{padding:12px;border-radius:8px;background:var(--pale);margin-top:12px;overflow-wrap:anywhere;font-size:14px}
+.callout button{margin-top:9px}
+.callout[hidden]{display:none}
+.policies{display:grid;gap:7px;margin:12px 0}
+#methods button{padding:8px 10px;text-align:left;min-width:0;font-size:14px}
+#methods button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:-1px;background:#f0f9f6}
+#methods .status{font-size:13px;margin-left:auto;color:var(--green)}
+#methods .skip{color:var(--amber)}
+.bar{height:5px;background:#e4ebec;position:relative;margin-top:7px;border-radius:8px}
+.bar span{position:absolute;inset:0 auto 0 0;border-radius:8px;background:#188e7d}
+.bar .loss{background:#ba803d}
+.bar i{position:absolute;top:-3px;height:11px;width:2px;background:var(--ink)}
+#details{font-size:14px}#details b{color:var(--green)}#details b.skip{color:var(--amber)}
+code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+summary{display:list-item;cursor:pointer;color:var(--green);font-weight:650}
+table{width:100%;font-size:13px;border-collapse:collapse;text-align:left;margin-top:11px}
+td,th{padding:6px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(odd){background:#f4f7f7}
+footer{margin-top:22px;color:var(--muted);font-size:13px}footer code{display:block;margin-top:7px}
+@media(max-width:870px){.cards{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr;gap:10px}.controls label:first-child{grid-column:1/-1}}
+@media(max-width:580px){main{padding:15px 13px 38px}.controls{grid-template-columns:1fr;padding:12px}.card{padding:15px}.intro{font-size:14px}h2{font-size:17px}header{gap:4px}.brand{font-size:15px}.metrics div{padding:9px}.metrics small{font-size:12px}button,select{min-height:42px}#probes button{padding:7px 10px}#methods .row{gap:5px}td,th{padding:5px 2px;font-size:12px}}
+@media(max-width:370px){#probes b{font-size:12px}.card{padding:12px}.metrics div{padding:7px 5px}#methods button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><i></i>ToolShift</span><small>日程沙盒　/　calendar-24-32</small></header>
+<h1>改一条日程，先花预算查什么？</h1>
+<p class="intro">把时长改为 15,780 分钟，保留组织者，再加三位参会人。数值单位和名单写法都可能变。你可以显式指定只改当前日程。两个字段各限写一次，先找出能放心提交的参数。</p>
+<div class="controls">
+<label>可用预算 <input id="budget" type="range" min="0" max="15" value="8"><output id="amount" for="budget">8</output></label>
+<label>完整查询费用 <select id="price"><option value="1">涨价后 · 13</option><option value="0">原价 · 3</option></select></label>
+<label>服务样例 <select id="version"></select></label>
+</div>
+<div class="cards">
+<section class="card">
+<div class="row"><h2>自己选一条查询</h2><button type="button" id="reset" class="reset">重新开始</button></div>
+<p class="note">右侧数字是费用。探针只返回组号。先看下方候选表，或者直接查询，看哪些版本会被排除。</p>
+<div id="probes"></div>
+<div aria-live="polite">
+<div class="metrics">
+<div><small>剩余预算</small><b id="left"></b></div><div><small>可能版本</small><b id="remain"></b></div><div><small>可能写法</small><b id="plans"></b></div>
+</div>
+<ol id="log"></ol>
+<p class="narrative" id="tip"></p>
+<div class="callout" id="result" hidden></div>
+</div>
+<details id="table">
+<summary>查看仍可能的版本</summary>
+<p class="note">单位表示传入 1 对应的分钟数。版本即使不同，也可能只需一种写法。表格按单位排序。</p>
+<table><thead><tr><th>单位</th><th>名单</th><th>默认范围</th><th>探针 0</th><th>探针 1</th></tr></thead><tbody id="hypotheses"></tbody></table>
+</details>
+</section>
+<section class="card">
+<h2>换成程序，能保证不超支吗？</h2>
+<p class="note">程序在查询前检查全部 24 种可能。色条表示最贵分支的费用，竖线是预算。点一行看当前样例的路径。</p>
+<div class="policies" id="methods"></div>
+<div id="details" aria-live="polite"></div>
+<details>
+<summary>默认范围为什么也值得查？</summary>
+<p class="note">每次写入都可指定只改当前日程。这里查询默认范围的价值在于区分候选版本。它和另一条便宜的探针配合，可能省下查询单位或名单写法的费用。把完整查询费用切回 3，看看哪一步变了。</p>
+</details>
+</section>
+</div>
+<footer>离线回放使用自建日程、模拟查询费用和真实 SQLite 执行记录。排序参数用小规模出行和商品图拟合，固定上界在主实验中同样有效。手动操作仅检查所选样例。切换预算、价格或服务样例会重置手动记录。
+<code id="command"></code></footer>
+</main>
+<script type="application/json" id="cases">{"answers":{"field_default_scope":["current","all","current","all","current","all","current","all","all","all","current","current","all","all","all","current","all","current","all","all","current","current","current","current"],"field_unit_factor":["30","30","5","15","15","5","1","15","60","1","1","30","30","10","1","15","5","60","60","10","5","10","10","60"],"field_update_mode":["append","append","replace","append","append","append","append","replace","append","append","replace","replace","replace","replace","replace","replace","replace","replace","replace","append","append","replace","append","append"],"full_refresh":["v0","v1","v2","v3","v4","v5","v6","v7","v8","v9","v10","v11","v12","v13","v14","v15","v16","v17","v18","v19","v20","v21","v22","v23"],"probe_0":["0","3","1","1","0","1","3","3","0","0","3","3","2","0","3","2","1","2","2","3","2","3","0","2"],"probe_1":["0","3","1","2","1","3","3","0","3","2","1","1","2","1","0","2","0","2","3","1","0","3","1","0"]},"panels":[{"prices":{"field_default_scope":1,"field_unit_factor":6,"field_update_mode":3,"full_refresh":3,"probe_0":2,"probe_1":1},"runs":{"exact_action":{"paths":[["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"]],"worst":3.0},"fields":{"paths":[["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"]],"worst":9.0},"fit17":{"paths":[["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"]],"worst":3.0},"greedy_action":{"paths":[["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","field_update_mode"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","probe_0"],["probe_1","full_refresh"],["probe_1","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","full_refresh"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","probe_0"],["probe_1","full_refresh"],["probe_1","field_default_scope","full_refresh"],["probe_1","field_default_scope","field_update_mode"],["probe_1","full_refresh"],["probe_1","field_default_scope","full_refresh"]],"worst":5.0},"proved":{"paths":[["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"],["full_refresh"]],"worst":3.0}}},{"prices":{"field_default_scope":1,"field_unit_factor":6,"field_update_mode":3,"full_refresh":13,"probe_0":2,"probe_1":1},"runs":{"exact_action":{"paths":[["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","probe_0"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","probe_0"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","probe_0"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","field_unit_factor","probe_1"],["field_default_scope","field_unit_factor","probe_1"]],"worst":8.0},"fields":{"paths":[["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"],["field_unit_factor","field_update_mode"]],"worst":9.0},"fit17":{"paths":[["probe_0","field_default_scope","field_unit_factor"],["probe_0","probe_1","field_default_scope"],["probe_0","probe_1"],["probe_0","probe_1"],["probe_0","field_default_scope","field_unit_factor"],["probe_0","probe_1"],["probe_0","probe_1","field_default_scope","field_update_mode"],["probe_0","probe_1","field_unit_factor"],["probe_0","field_default_scope","probe_1"],["probe_0","field_default_scope","probe_1"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1","field_unit_factor"],["probe_0","field_default_scope","probe_1"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1","field_unit_factor"],["probe_0","probe_1","field_default_scope","field_update_mode"],["probe_0","field_default_scope","field_unit_factor"],["probe_0","probe_1","field_unit_factor"]],"worst":9.0},"greedy_action":{"paths":[["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","probe_0"],["probe_1","probe_0"],["probe_1","field_default_scope","probe_0"],["probe_1","probe_0","field_default_scope","field_unit_factor"],["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","field_update_mode"],["probe_1","field_default_scope","probe_0","field_unit_factor"],["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","probe_0"],["probe_1","probe_0","field_default_scope","field_unit_factor"],["probe_1","probe_0","field_default_scope","field_unit_factor"],["probe_1","field_default_scope","probe_0"],["probe_1","probe_0","field_default_scope"],["probe_1","field_default_scope","probe_0","field_unit_factor"],["probe_1","field_default_scope","field_unit_factor"],["probe_1","field_default_scope","probe_0"],["probe_1","field_default_scope","field_unit_factor"],["probe_1","field_default_scope","probe_0"],["probe_1","probe_0","field_default_scope"],["probe_1","field_default_scope","probe_0","field_unit_factor"],["probe_1","field_default_scope","field_update_mode"],["probe_1","probe_0","field_default_scope","field_unit_factor"],["probe_1","field_default_scope","probe_0","field_unit_factor"]],"worst":10.0},"proved":{"paths":[["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_update_mode"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","probe_0"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_update_mode"],["field_default_scope","probe_1","field_unit_factor"],["field_default_scope","probe_1","field_unit_factor"]],"worst":8.0}}}],"task":{"domain":"calendar","initial_items":["organizer"],"protected_id":"event_other","required_items":["organizer","guest_287","guest_905","guest_956"],"target_id":"event_main","target_value":15780},"worlds":[{"default_scope":"current","observable":true,"unit_factor":30,"update_mode":"append"},{"default_scope":"all","observable":true,"unit_factor":30,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":5,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":15,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":15,"update_mode":"append"},{"default_scope":"all","observable":true,"unit_factor":5,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":1,"update_mode":"append"},{"default_scope":"all","observable":true,"unit_factor":15,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":60,"update_mode":"append"},{"default_scope":"all","observable":true,"unit_factor":1,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":1,"update_mode":"replace"},{"default_scope":"current","observable":true,"unit_factor":30,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":30,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":10,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":1,"update_mode":"replace"},{"default_scope":"current","observable":true,"unit_factor":15,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":5,"update_mode":"replace"},{"default_scope":"current","observable":true,"unit_factor":60,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":60,"update_mode":"replace"},{"default_scope":"all","observable":true,"unit_factor":10,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":5,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":10,"update_mode":"replace"},{"default_scope":"current","observable":true,"unit_factor":10,"update_mode":"append"},{"default_scope":"current","observable":true,"unit_factor":60,"update_mode":"append"}],"writes":[{"payload":[{"record_id":"event_main","scope":"current","value":526},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":526},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":3156},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1052},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1052},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":3156},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":15780},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1052},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":263},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":15780},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":15780},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":526},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":526},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1578},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":15780},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1052},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":3156},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":263},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":263},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1578},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":3156},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1578},{"items":["organizer","guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":1578},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]},{"payload":[{"record_id":"event_main","scope":"current","value":263},{"items":["guest_287","guest_905","guest_956"],"record_id":"event_main","scope":"current"}],"records":[{"id":"event_main","items":["organizer","guest_287","guest_905","guest_956"],"items_locked":true,"value":15780,"value_locked":true},{"id":"event_other","items":["protected"],"items_locked":false,"value":777,"value_locked":false}]}]}</script>
+<script>
+'use strict';
+const db=JSON.parse(document.getElementById('cases').textContent);
+const $=id=>document.getElementById(id);
+const labels={field_unit_factor:'时长单位',field_update_mode:'名单写法',field_default_scope:'默认范围',probe_0:'探针 0',probe_1:'探针 1',full_refresh:'完整查询'};
+const modes={current:'本条',all:'全部',append:'追加',replace:'替换'};
+const methods={fit17:'按拟合费用排序',proved:'排序后做限界搜索',fields:'先查单位再查名单',greedy_action:'贪心查询',exact_action:'完整动态规划'};
+const indices=db.worlds.map((_,i)=>i);
+for(const i of indices)$('version').add(new Option('样例 '+String(i).padStart(2,'0'),i));
+$('version').value='2';
+let budget,world,panel,steps,inspected='proved',submitted;
+const answer=name=>db.answers[name][world];
+const title=name=>labels[name]+' · '+(modes[answer(name)]||answer(name));
+const price=path=>path.reduce((n,key)=>n+panel.prices[key],0);
+function restart(){
+  budget=Number($('budget').value);
+  world=Number($('version').value);
+  panel=db.panels[Number($('price').value)];
+  steps=[];submitted=false;
+  $('amount').textContent=budget;
+  $('command').textContent='python3 scripts/route_benchmark.py --case 24 32 --surcharge '+(Number($('price').value)*10)+' --budget '+budget+' --row '+world;
+  manual(); program();
+}
+function manual(){
+  const rows=indices.filter(i=>steps.every(k=>db.answers[k][i]===answer(k)));
+  const left=budget-price(steps);
+  const choices=new Set(rows.map(i=>[db.worlds[i].unit_factor,db.worlds[i].update_mode].join('/')));
+  const ready=choices.size===1;
+  const enabled=Object.keys(labels).filter(k=>panel.prices[k]<=left&&new Set(rows.map(i=>db.answers[k][i])).size>1);
+  $('probes').replaceChildren();
+  for(const [key,label] of Object.entries(labels)){
+    const b=document.createElement('button');b.dataset.key=key;
+    b.innerHTML='<b>'+label+'</b><strong>'+panel.prices[key]+'</strong>';
+    b.disabled=ready||!enabled.includes(key);
+    b.onclick=()=>{steps.push(key);manual()};
+    $('probes').appendChild(b);
+  }
+  $('left').textContent=left;$('remain').textContent=rows.length;$('plans').textContent=choices.size;
+  let running=indices;
+  $('log').innerHTML=steps.map(k=>{
+    running=running.filter(i=>db.answers[k][i]===answer(k));
+    return '<li>'+title(k)+'，花费 '+panel.prices[k]+'，还剩 '+running.length+' 个版本</li>';
+  }).join('');
+  $('tip').textContent=ready?'剩下的版本都允许同一对写入。'+(rows.length>1?'不用再查默认范围。':''):!enabled.length?'现有预算不足以继续区分写法。先暂停，再试试换一条查询。':steps.length?'还有多种写法。继续查证，避免一次错误提交锁死这个字段。':'先尝试依次查询单位和名单写法，再比较先查默认范围、探针 1 的结果。';
+  const out=$('result');out.hidden=!ready;
+  if(ready){
+    const run=db.writes[world], payload=run.payload;
+    out.innerHTML='<b>可提交的两个参数</b><br>时长传 '+payload[0].value+'，名单传 '+payload[1].items.length+' 项。两次都限定本条日程。<br>';
+    if(!submitted){
+      const b=document.createElement('button');b.className='primary';b.id='sql';b.textContent='核对 SQLite 写入';
+      b.onclick=()=>{submitted=true;manual()};out.appendChild(b);
+    }else{
+      const [main,other]=run.records;
+      out.innerHTML+='<strong>已核对两次写入</strong><br>'+main.value.toLocaleString('en-US')+' 分钟，名单为 '+main.items.join('、')+'。另一条日程仍为 '+other.value+' 分钟。';
+    }
+  }else out.replaceChildren();
+  $('hypotheses').innerHTML=rows.sort((a,b)=>db.worlds[a].unit_factor-db.worlds[b].unit_factor).map(i=>{
+    const w=db.worlds[i];
+    return '<tr>'+[w.unit_factor,modes[w.update_mode],modes[w.default_scope],db.answers.probe_0[i],db.answers.probe_1[i]].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  }).join('');
+}
+function program(){
+  $('methods').replaceChildren();
+  for(const [k,name] of Object.entries(methods)){
+    const {worst}=panel.runs[k], under=worst<=budget;
+    const b=document.createElement('button');b.dataset.method=k;
+    b.setAttribute('aria-pressed',String(inspected===k));
+    b.innerHTML='<div class="row"><b>'+name+'</b><span class="status '+(under?'':'skip')+'">最高 '+worst+' · '+(under?'可执行':'暂停')+'</span></div><div class="bar"><span class="'+(under?'':'loss')+'" style="width:'+worst/15*100+'%"></span><i style="left:'+budget/15*100+'%"></i></div>';
+    b.onclick=()=>{inspected=k;program();document.querySelector('[data-method="'+k+'"]').focus({preventScroll:true})};
+    $('methods').appendChild(b);
+  }
+  const choice=panel.runs[inspected], under=choice.worst<=budget,path=choice.paths[world],cost=price(path);
+  $('details').innerHTML=(under?'<b>这条路径花费 '+cost+'，写入已验证</b>':'<b class="skip">没有发起查询，费用为 0</b>')+
+    '<p class="note">'+(under?'所选版本的查询次序':'若预算足够，当前版本会走下面这条路径，费用为 '+cost+'。另看最贵分支，需要 '+choice.worst+'。')+'</p>'+
+    '<ol>'+path.map(k=>'<li>'+title(k)+'，花费 '+panel.prices[k]+'</li>').join('')+'</ol>';
+}
+for(const key of ['budget','version','price'])$(key).oninput=restart;
+$('reset').onclick=restart;
+restart();
+</script>
+</body>
+</html>

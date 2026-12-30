@@ -1,45 +1,36 @@
-# Claims
+# What the first release established
 
-## C01 / H1: Action sufficiency can cost less than version identification
+The [v0.1 archive](../PAPER.md) records the AI-assisted design and execution
+of these experiments. The IDs below map the results to the original
+[protocol](../../docs/research_protocol.md).
 
-- Statement: Within the declared finite support, a common completing action
-  can eliminate the need to identify every semantic-version component.
-- Status: supported within the controlled benchmark.
-- Provenance: ai-suggested; supporting experiments ai-executed.
-- Evidence: [CPU results](../../experiments/cpu/),
-  [coupled results](../../experiments/diagnostic_graph/summary.json).
-- Falsification: independently recomputing the state/decision trees removes
-  the claimed cost advantage or exposes an incorrect final/protected state.
-- Boundary: exact planning is established technology; these measurements
-  do not establish global novelty or a need for machine learning.
+## C01 / H1. When full version identification costs more
 
-## C02 / H2: Immediate invariants alone are insufficient
+Explicit scope can make two versions equivalent for the requested
+write. In the [coupled benchmark](../../experiments/diagnostic_graph/summary.json),
+the optimal action tree cost less than the optimal version tree in 17 of
+67 configurations, with both methods passing the same state checks.
+The [first CPU test](../../experiments/cpu/) also compares field-specific
+queries against a full refresh.
 
-- Statement: A permitted write must also preserve a common feasible
-  completion under the remaining public uncertainty.
-- Status: supported by finite counterexamples and independent checks.
-- Provenance: ai-suggested; implementation and validation ai-executed.
-- Evidence: [oracle semantics](../../docs/oracle_semantics.md),
-  [test suite](../../tests/).
-- Falsification: a planner-certified action loses every valid completion in
-  a remaining world under the declared action model.
-- Principle revision: the initial immediate-state safety condition was
-  strengthened to include future common completion. This revision is
-  validated only in the enumerated finite setting.
+## C02 / H2. How a valid write can block completion
 
-## C03 / H3: Learned acquisition beats strong deployable static policies
+A price written in the wrong unit can leave all protected rows intact.
+Once the field locks, even learning the unit cannot repair the order.
+This is why the [planner](../../docs/oracle_semantics.md) asks whether
+a common completion strategy exists after a candidate write.
+[Independent checks](../../tests/) exercise this condition on finite
+examples. A certified write that leaves any surviving version without a
+feasible completion would invalidate the certificate.
 
-- Statement: Learning improves evidence cost at matched safe completion.
-- Status: weakened; not supported by the delivered experiments.
-- Provenance: ai-suggested; negative evidence ai-executed.
-- Evidence: three linear seeds average 19.87% robust success on v1;
-  [LoRA comparison](../../experiments/lora_main/comparison.json) has
-  8/51 robust successes, 23/51 actual successes and zero queries.
-  Static achieves 45/51 robust successes on those same tasks.
-- Failure kind: condition-matched counterevidence for these runs; not a
-  universal impossibility result for all models or training procedures.
-- Reopen if: a protocol fixed before evaluation tests independently held-out
-  evidence structures, multiple seeds and teacher ablations against cheap
-  exact compiled trees with identical public information and matched safety.
-- Resource boundary: the actual MPS run is 200 optimizer steps, one seed
-  and a 135M model. No NVIDIA/CUDA result is inferred.
+## C03 / H3. Does learning reduce the cost?
+
+The three linear runs averaged 19.87% robust success on v1. In a separate
+[comparison of 51 episodes](../../experiments/lora_main/comparison.json),
+the 135M LoRA completed 23 tasks, eight of them robustly. It issued no
+queries. Static rules robustly completed 45 of those same tasks.
+
+The LoRA pilot ran for 200 optimizer steps with one seed on MPS. A cost
+comparison requires matched robust completion, which these learned
+policies did not reach. Later experiments use [different state and action
+representations](../../experiments/compact/).

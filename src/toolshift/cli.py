@@ -17,7 +17,14 @@ def main(argv=None):
     evaluate = commands.add_parser("evaluate", help="Run actual closed-loop evaluations")
     evaluate.add_argument("--episodes", required=True)
     evaluate.add_argument("--split", choices=["train", "dev", "test", "all"], default="test")
-    evaluate.add_argument("--policy", choices=["oracle", "static", "identify", "refresh", "legacy", "schema", "random", "linear", "hf"], required=True)
+    evaluate.add_argument("--policy", choices=["oracle", "static", "identify", "refresh", "legacy",
+                                              "schema", "random", "linear", "hf",
+                                              "compact", "compact-budget", "compact-budget-wide",
+                                              "compact-capped"],
+                          required=True,
+                          help="compact uses the ranked menu; compact-budget checks feasibility; "
+                               "compact-budget-wide also widens scope; compact-capped adds a "
+                               "display-only budget cap")
     evaluate.add_argument("--model")
     evaluate.add_argument("--adapter")
     evaluate.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
@@ -65,6 +72,16 @@ def main(argv=None):
                 parser.error("--model is required")
             from .model_policy import LinearPolicy
             policy = LinearPolicy.load(args.model)
+        elif args.policy.startswith("compact"):
+            if not args.model:
+                parser.error("--model is required for compact policies")
+            from .compact import CompactPolicy
+            from .preflight import BudgetedPolicy
+            policy = CompactPolicy.load(args.model, args.adapter, device=args.device)
+            if args.policy != "compact":
+                policy = BudgetedPolicy(
+                    policy, widen_scope=args.policy in ("compact-budget-wide", "compact-capped"),
+                    cap_budget=args.policy == "compact-capped")
         elif args.policy == "hf":
             if not args.model:
                 parser.error("--model is required")

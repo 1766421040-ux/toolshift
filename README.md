@@ -2,13 +2,13 @@
 
 **简体中文** · [English](README.en.md)
 
-**[在线演示 · 对比两种写入](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+**在线演示**　[比较两种写入](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift.html) · [用 8 点预算查清参数](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift-routing.html) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
 
 ToolShift 用本地 SQLite 沙盒测试智能体调用工具时的两类错误。接口参数没变，价格单位却从美分变成美元，智能体能否在预算内查清楚？如果已经查过，提交前又有人改了数据，服务能否识别哪些参数仍然有效？每个字段一经写入就会锁定。评测会检查数据库终态和每次写入的依据。
 
 ![同一件商品在提交前多了 blue 标签。左侧用旧参数写入，右侧拒绝过时的计划，重读标签后再提交。](docs/preview.png)
 
-[下载单文件回放](https://raw.githubusercontent.com/1766421040-ux/toolshift/main/experiments/live/demo.html) 后用浏览器在本地打开。若页面显示源码，将其另存为 `demo.html`。也可以直接打开仓库中的 `experiments/live/demo.html`。页面内置 10 个场景，可切换预算和两侧策略，逐步比较参数、读数消耗和 SQLite 终态。
+[离线回放](https://raw.githubusercontent.com/1766421040-ux/toolshift/main/experiments/live/demo.html)包含 10 个场景。保存为 `demo.html` 后用浏览器打开。试着调低读取预算，逐步比较两种策略的参数、读取次数和 SQLite 最终写入的内容。
 
 ## 先复现一次丢失更新
 
@@ -119,7 +119,7 @@ python3 scripts/route_benchmark.py --case 24 32 --surcharge 10 --budget 8 --row 
 python3 scripts/route_benchmark.py
 ```
 
-第一条对应[日程离线回放](experiments/routing/demo.html?raw=1)的第 02 行。`fit17` 选出的查询树最贵分支要花 9，预算为 8 时只好暂停。把预算改为 9，这一行实际只花 3。策略事前看不到执行器选中哪一行，需要为所有候选版本留足预算。`proved` 继续搜索并排除无法改进的分支，找到最坏成本为 8 的方案。
+第一条命令重现[日程回放](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift-routing.html)的样例 02，也可[下载离线页](experiments/routing/demo.html?raw=1)查看。`fit17` 选出的查询树最贵分支要花 9，预算为 8 时只好暂停。把预算改为 9，这一行实际只花 3。策略事前看不到执行器选中哪一行，需要为所有候选版本留足预算。`proved` 继续搜索并排除无法改进的分支，找到最坏成本为 8 的方案。
 
 第二条重新拟合排序参数，复算[整组对照](experiments/routing/)，逐版本在 SQLite 中验证写入。在出行和商品任务上拟合，在 144 张日程查询图上测试，每图含 12 至 24 个候选版本。原价下，贪心策略有 77 张图达到最优，拟合排序和固定成本上界排序均达到 144 张。只把完整查询涨价 10 个单位，种子 17 的拟合排序和固定上界均降到 142 张。两项对照中，学习都没有超过固定规则。
 

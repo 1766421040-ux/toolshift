@@ -2,13 +2,13 @@
 
 [简体中文](README.md) · **English**
 
-**[Compare writes (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+**Demos in Chinese** · [Compare two writes](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift.html) · [Plan queries on a budget of 8](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift-routing.html) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
 
 ToolShift is a local SQLite testbed for agents that use tools whose behavior can change without a schema change. Can an agent find out whether a price is in cents or dollars before it runs out of budget? If someone edits the record after the agent reads it, can the service tell whether the proposed write is still valid? Each accepted write locks its field. The evaluator checks the final database and the evidence available at each write.
 
 ![An external edit adds blue. The unguarded write loses that tag. The guarded write refreshes the list and commits on the second attempt.](docs/preview.png)
 
-[Download the single-file replay](https://raw.githubusercontent.com/1766421040-ux/toolshift/main/experiments/live/demo.html) and open it locally in a browser. If the browser shows the source, save it as `demo.html`. You can also open `experiments/live/demo.html` from a checkout. The Chinese-language viewer includes ten scenarios. Change the budget and compare two policies step by step, including their arguments, reads and final SQLite records.
+The [offline replay](https://raw.githubusercontent.com/1766421040-ux/toolshift/main/experiments/live/demo.html) contains ten scenarios. Save it as `demo.html` and open it in a browser. Change the read budget and compare the arguments, read counts and final SQLite rows for both policies.
 
 ## Reproduce a lost update
 
@@ -119,7 +119,7 @@ python3 scripts/route_benchmark.py --case 24 32 --surcharge 10 --budget 8 --row 
 python3 scripts/route_benchmark.py
 ```
 
-The first command reproduces row 02 in the [offline calendar replay](experiments/routing/demo.html?raw=1). The most expensive branch of the tree chosen by `fit17` costs nine, so it pauses at a budget of eight. Raising the budget to nine reveals that this particular row costs only three. The policy cannot see the selected row in advance. It must cover every possible version. The `proved` planner searches further, prunes branches that cannot improve the bound and finds a tree with worst-case cost eight.
+The first command reproduces row 02 in the [calendar replay](https://1766421040-ux.github.io/1766421040-ux/replay/toolshift-routing.html) ([offline copy](experiments/routing/demo.html?raw=1)). The most expensive branch of the tree chosen by `fit17` costs nine, so it pauses at a budget of eight. Raising the budget to nine reveals that this particular row costs only three. The policy cannot see the selected row in advance. It must cover every possible version. The `proved` planner searches further, prunes branches that cannot improve the bound and finds a tree with worst-case cost eight.
 
 The second command refits the ranking parameter and reruns the [full comparison](experiments/routing/), checking writes in SQLite for every version. Training uses travel and catalog tasks. Testing uses 144 calendar query graphs with 12 to 24 versions each. At the original prices, the greedy method achieves optimal worst-case cost on 77 graphs. Both the fitted ranking and a fixed upper-bound rule reach 144. Raising only the full refresh cost by ten units brings both the seed 17 ranking and the fixed rule to 142. The fitted ranking does not outperform the rule in either comparison.
 
